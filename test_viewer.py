@@ -25,7 +25,7 @@ with sync_playwright() as p:
             page.evaluate('Promise.all([...document.querySelectorAll("#poster img")].map(img=>img.decode()))')
             page.wait_for_function('[...document.querySelectorAll("#poster img")].every(i=>i.dataset.previewState==="ready")')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), (width,cap,'page overflow')
-            bad=page.evaluate("""[...document.querySelectorAll('#poster .group-content,#poster .choices,#poster .cluster,#poster .hero-meta,#poster .legend')].filter(e=>e.scrollWidth>e.clientWidth+4).map(e=>[e.className,e.closest('.group')?.dataset.group,e.scrollWidth,e.clientWidth])""")
+            bad=page.evaluate("""[...document.querySelectorAll('#poster .group-content,#poster .choices,#poster .cluster,#poster .hero-meta')].filter(e=>e.scrollWidth>e.clientWidth+4).map(e=>[e.className,e.closest('.group')?.dataset.group,e.scrollWidth,e.clientWidth])""")
             assert not bad,(width,cap,bad)
             assert page.locator('#poster .hero-range').is_visible()
             assert page.locator('#poster .brand-mark svg').is_visible()
@@ -33,17 +33,23 @@ with sync_playwright() as p:
             spacing=page.evaluate("""(()=>{
                 const r=s=>document.querySelector(s).getBoundingClientRect();
                 const gaps={toolbar:r('.hero').top-r('.toolbar').bottom,legend:r('.legend').top-r('.hero').bottom,main:r('.section.main').top-r('.legend').bottom};
-                if(innerWidth<=700){
-                    const items=[...document.querySelectorAll('.legend-item')].map(e=>e.getBoundingClientRect());
-                    gaps.rows=items.slice(1).every((e,i)=>e.top>=items[i].bottom-1&&e.height>=47);
-                }else if(innerWidth<=1144){
-                    const how=r('.legend .how'), first=r('.legend-item');
-                    gaps.rows=how.top>=first.bottom+10;
-                }
+                const items=[...document.querySelectorAll('.legend-item')].map(e=>e.getBoundingClientRect());
+                const mid=e=>e.top+e.height/2;
+                gaps.rows=items.slice(1).every((e,i)=>Math.abs(mid(e)-mid(items[i]))<=2&&e.left>=items[i].right+5);
+                gaps.legendFits=document.querySelector('.legend').scrollWidth<=document.querySelector('.legend').clientWidth+2;
+                gaps.legendHeight=r('.legend').height;
+                const tabs=[...document.querySelectorAll('#guide-switch button')].map(e=>e.getBoundingClientRect());
+                const tabBox=r('#guide-switch');
+                gaps.tabsFit=tabs.length===8&&tabs.every(e=>e.left>=tabBox.left-1&&e.right<=tabBox.right+1&&e.top>=tabBox.top-1&&e.bottom<=tabBox.bottom+1&&e.height>=43);
+                gaps.tabRows=new Set(tabs.map(e=>Math.round(e.top))).size;
                 return gaps;
             })()""")
             assert spacing['toolbar']>=12 and spacing['legend']>=15 and spacing['main']>=18,(width,cap,spacing)
-            assert spacing.get('rows',True),(width,cap,spacing)
+            assert spacing['rows'] and spacing['tabsFit'] and spacing['tabRows']==2,(width,cap,spacing)
+            if width>=390:
+                assert spacing['legendFits'],(width,cap,'legend must fit without scrolling',spacing)
+            if width<=700:
+                assert spacing['legendHeight']<=56,(width,cap,'legend too tall',spacing)
             if width<=700:
                 assert page.locator('#poster .group .unit').first.evaluate('e=>e.getBoundingClientRect().width')>=41
                 assert page.evaluate("""(()=>{const a=document.querySelector('[data-cap][aria-pressed=true]').getBoundingClientRect(),b=document.querySelector('.switch').getBoundingClientRect();return a.left>=b.left-2&&a.right<=b.right+2})()"""),(width,cap,'active tab clipped')

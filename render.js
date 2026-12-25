@@ -102,15 +102,26 @@ function groupCard(group) {
   });
   c.append(row); return c;
 }
+function legendText(cls,full,short){
+  const node=el('span',cls);
+  node.title=full;
+  const long=el('span','legend-long',full);
+  const compact=el('span','legend-short',short);
+  node.append(long,compact);
+  return node;
+}
 function fillLegend() {
   const root = document.querySelector('.legend');
   const filler = el('div','legend-item');
-  filler.append(el('span','legend-label','FILLER SWAPS'),unit('archer',2),el('span','legend-sign','='),unit('goblin',2),el('span','legend-sign','='),unit('minion',1));
+  filler.title='Filler swaps: 2 Archers = 2 Goblins = 1 Minion';
+  filler.append(legendText('legend-label','FILLER SWAPS','Swap'),unit('archer',2),el('span','legend-sign','='),unit('goblin',2),el('span','legend-sign','='),unit('minion',1));
   const pref = el('div','legend-item');
-  pref.append(el('span','legend-label','WITH'),unit('headhunter',1,false),el('span','legend-label preference','PREFER'),unit('goblin',1,false));
+  pref.title='With Headhunters, prefer Goblins';
+  pref.append(legendText('legend-label','WITH','With'),unit('headhunter',1,false),legendText('legend-label preference','PREFER','Prefer'),unit('goblin',1,false));
   const how = el('div','legend-item how');
-  const combine=el('span','how-item');combine.append(el('span','symbol','+'),el('span',null,'combine'));
-  const select=el('span','how-item');select.append(el('span','symbol','/'),el('span',null,'choose one'));
+  how.title='+ combine; / choose one';
+  const combine=el('span','how-item');combine.append(el('span','symbol','+'),legendText(null,'combine','add'));
+  const select=el('span','how-item');select.append(el('span','symbol','/'),legendText(null,'choose one','or'));
   how.append(combine,select); root.append(filler,pref,how);
 }
 let currentCapacity = 60;
@@ -121,13 +132,6 @@ function fitPoster() {
   poster.style.removeProperty('zoom');
   const toolbar=document.querySelector('.toolbar');
   if(toolbar)document.documentElement.style.setProperty('--toolbar-height',Math.ceil(toolbar.getBoundingClientRect().height)+'px');
-}
-function revealActiveTab(){
-  const active=document.querySelector('[data-cap][aria-pressed="true"]');
-  const list=document.getElementById('guide-switch');
-  if(!active||!list)return;
-  const a=active.getBoundingClientRect(),b=list.getBoundingClientRect();
-  if(a.left<b.left||a.right>b.right)list.scrollLeft+=a.left-b.left-(b.width-a.width)/2;
 }
 function render(capacity=60) {
   if (!GUIDES[capacity]) throw Error('Unknown capacity');
@@ -156,7 +160,7 @@ function render(capacity=60) {
     s.append(grid); parent.append(s);
   }
   for(const b of document.querySelectorAll('[data-cap]')) b.setAttribute('aria-pressed',String(Number(b.dataset.cap)===currentCapacity));
-  fitPoster();revealActiveTab();window.POSTER_READY=true;
+  fitPoster();window.POSTER_READY=true;
 }
 window.renderGuide=render;
 // Use a fully self-contained SVG (including raster assets and stylesheet), then
@@ -200,6 +204,6 @@ for (const cap of Object.keys(GUIDES).map(Number).sort((a,b)=>b-a)) {
   switcher.append(b);
 }
 document.getElementById('export').addEventListener('click',savePNG);
-window.addEventListener('resize',()=>{fitPoster();revealActiveTab();});
+window.addEventListener('resize',fitPoster);
 if('ResizeObserver' in window)new ResizeObserver(fitPoster).observe(document.querySelector('.toolbar'));
 try {const cap=Number(new URLSearchParams(location.search).get('slots'));render(GUIDES[cap]?cap:60);} catch(e){poster.prepend(el('div','error',e.message));throw e;}

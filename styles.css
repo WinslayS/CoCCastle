@@ -173,7 +173,6 @@ html { scroll-padding-top:calc(var(--toolbar-height) + 10px); }
 .toolbar .actions button { display:flex; align-items:center; justify-content:center; gap:5px; }
 .toolbar .actions button span { display:inline; margin:0; color:inherit; font:inherit; }
 .toolbar .actions .export-icon { font-size:20px; line-height:1; }
-.toolbar .switch button { scroll-margin-inline:5px; }
 #status { padding:2px 6px; }
 #poster:not([data-export]) .unit img,#poster:not([data-export]) .hero-halls img { transition:opacity 110ms ease-out; }
 #poster:not([data-export]) img[data-preview-state="pending"],#poster:not([data-export]) img[data-preview-state="error"] { opacity:0; }
@@ -190,8 +189,6 @@ html { scroll-padding-top:calc(var(--toolbar-height) + 10px); }
   #poster:not([data-export]) .hero-art .hero-halls img { width:96px; height:105px; }
   #poster:not([data-export]) .hero-art:not(.dual) .hero-halls img { width:116px; }
   #poster:not([data-export]) .content { padding:18px 22px 24px; }
-  #poster:not([data-export]) .legend { flex-wrap:wrap; justify-content:flex-start; gap:12px; }
-  #poster:not([data-export]) .legend-item + .legend-item { border-left:0; padding-left:0; }
   #poster:not([data-export]) .groups { grid-template-columns:minmax(0,1fr); }
   #poster:not([data-export]) .group { grid-column:1/-1!important; --tile:clamp(46px,6.5vw,70px)!important; }
   #poster:not([data-export]) .group-content { flex-wrap:wrap; justify-content:center; }
@@ -202,9 +199,10 @@ html { scroll-padding-top:calc(var(--toolbar-height) + 10px); }
   :root { --toolbar-height:74px; }
   body { padding:0 8px 20px; }
   .toolbar { grid-template-columns:minmax(0,1fr) auto; gap:8px; padding:8px 0; align-items:stretch; }
-  .switch { display:flex; overflow-x:auto; min-width:0; scrollbar-width:thin; overscroll-behavior-x:contain; padding:4px; gap:4px; scroll-snap-type:x proximity; }
-  .toolbar .switch button { flex:0 0 auto; min-width:76px; min-height:48px; padding:6px 8px; scroll-snap-align:nearest; font-size:12px; }
-  .toolbar .switch button span { font-size:10px; margin-top:3px; }
+  .switch { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); min-width:0; padding:4px; gap:4px; }
+  .toolbar .switch button { min-width:0; min-height:44px; padding:5px 2px; font-size:clamp(10px,2.7vw,12px); line-height:1.15; border-color:var(--line); background:#1b222c; }
+  .toolbar .switch button[aria-pressed=true] { border-color:#947341; background:#33302c; color:#f3d09b; }
+  .toolbar .switch button span { font-size:10px; margin-top:4px; line-height:1.15; }
   .toolbar .actions button { min-width:64px; width:auto; padding:8px 10px; font-size:12px; }
   #poster:not([data-export]) .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(104px,30%); grid-template-areas:"meta meta" "title art" "sub art"; gap:8px 10px; align-items:center; min-height:0; padding:16px 13px 18px; }
   #poster:not([data-export]) .hero-meta { grid-area:meta; gap:7px; font-size:10px; letter-spacing:.6px; flex-wrap:wrap; }
@@ -220,13 +218,6 @@ html { scroll-padding-top:calc(var(--toolbar-height) + 10px); }
   #poster:not([data-export]) .hero-range { font-size:18px; letter-spacing:.4px; }
   #poster:not([data-export]) .hero-range::before,#poster:not([data-export]) .hero-range::after { display:none; }
   #poster:not([data-export]) .content { padding:16px 10px 20px; }
-  #poster:not([data-export]) .legend { padding:12px 10px; margin-bottom:22px; gap:0; }
-  #poster:not([data-export]) .legend-item { gap:8px; flex-wrap:wrap; justify-content:flex-start; }
-  #poster:not([data-export]) .legend-label { font-size:10px; letter-spacing:.35px; }
-  #poster:not([data-export]) .legend .unit { width:32px; height:32px; }
-  #poster:not([data-export]) .legend .qty { font-size:10px; min-width:19px; height:15px; }
-  #poster:not([data-export]) .legend-sign { font-size:17px; }
-  #poster:not([data-export]) .legend .how-item { font-size:12px; }
   #poster:not([data-export]) .section-title { font-size:24px; gap:8px; }
   #poster:not([data-export]) .section-count { font-size:11px; letter-spacing:.6px; }
   #poster:not([data-export]) .groups { gap:10px; }
@@ -244,41 +235,67 @@ html { scroll-padding-top:calc(var(--toolbar-height) + 10px); }
   #poster:not([data-export]) .group .unit .qty { font-size:12px; min-width:22px; height:19px; padding:0 3px; right:-2px; bottom:-3px; }
 }
 @media screen and (max-width:380px) {
-  .toolbar .actions button { min-width:44px; padding:6px 9px; }
-  .toolbar .actions .export-label { display:none; }
+  .toolbar .actions button { min-width:46px; padding:6px; }
   #poster:not([data-export]) .hero-meta { font-size:9px; gap:5px; }
   #poster:not([data-export]) .group { --tile:42px!important; }
 }
 @media print { .toolbar { display:none!important; } #poster { width:1120px!important; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
 
-/* Spatial rhythm: keep guide instructions distinct, not one wrapping strip.
-   These viewer rules never affect the canonical exported artwork. */
+
+/* Compact legend: a single row of three independent groups, with a narrow
+   horizontal overflow fallback only for very small screens or enlarged text.
+   Full wording and canonical proportions remain in the PNG. */
+.legend-short { display:none; }
+.export-short { display:none!important; }
 @media screen {
-  #poster:not([data-export]) .legend { padding:13px 15px; column-gap:18px; row-gap:12px; }
-  #poster:not([data-export]) .legend-item { min-width:0; }
+  #poster:not([data-export]) .legend { flex-wrap:nowrap; padding:12px 14px; gap:14px; }
+  #poster:not([data-export]) .legend-item { flex:none; min-width:0; flex-wrap:nowrap; }
+  #poster:not([data-export]) .legend-item + .legend-item { padding-left:14px; border-left:1px solid var(--line); }
   #poster:not([data-export]) .section-header { gap:12px; margin-bottom:13px; }
   #poster:not([data-export]) .section.test { margin-top:28px; }
 }
+@media screen and (max-width:1024px) {
+  #poster:not([data-export]) .legend { justify-content:space-between; min-height:50px; padding:8px 10px 10px; gap:10px; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; overscroll-behavior-x:contain; }
+  #poster:not([data-export]) .legend-item { gap:6px; }
+  #poster:not([data-export]) .legend-item + .legend-item { padding-left:10px; }
+  #poster:not([data-export]) .legend-long { display:none; }
+  #poster:not([data-export]) .legend-short { display:inline; }
+  #poster:not([data-export]) .legend-label { font-size:11px; letter-spacing:0; text-transform:none; }
+  #poster:not([data-export]) .legend .unit { width:28px; height:28px; border-radius:5px; }
+  #poster:not([data-export]) .legend .qty { font-size:9px; min-width:17px; height:13px; padding:0 2px; right:-2px; bottom:-2px; }
+  #poster:not([data-export]) .legend-sign { font-size:15px; }
+  #poster:not([data-export]) .legend .how { gap:10px; }
+  #poster:not([data-export]) .legend .how-item { gap:4px; font-size:11px; }
+  #poster:not([data-export]) .legend .symbol { font-size:19px; line-height:1; }
+}
 @media screen and (min-width:701px) and (max-width:1144px) {
-  #poster:not([data-export]) .legend { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 18px; padding:14px 16px; }
-  #poster:not([data-export]) .legend-item { justify-content:flex-start; flex-wrap:wrap; }
-  #poster:not([data-export]) .legend .how { grid-column:1/-1; border-top:1px solid var(--line); padding-top:12px; gap:18px; }
   #poster:not([data-export]) .group-content,#poster:not([data-export]) .choices { row-gap:12px; }
 }
 @media screen and (max-width:700px) {
-  #poster:not([data-export]) .legend { display:grid; grid-template-columns:minmax(0,1fr); gap:0; padding:0 12px; }
-  #poster:not([data-export]) .legend-item { min-height:58px; padding:12px 0; gap:8px; row-gap:10px; align-items:center; }
-  #poster:not([data-export]) .legend-item + .legend-item { border-top:1px solid var(--line); }
-  #poster:not([data-export]) .legend .how { min-height:48px; gap:12px 18px; }
-  #poster:not([data-export]) .legend .how-item { gap:7px; white-space:nowrap; }
-  #poster:not([data-export]) .legend .unit { margin-bottom:3px; }
+  .toolbar .actions button { flex-direction:column; gap:4px; min-width:54px; }
+  .toolbar .actions .export-label { display:none; }
+  .toolbar .actions .export-short { display:inline!important; font-size:11px; font-weight:750; }
+  #poster:not([data-export]) .legend { margin-bottom:18px; min-height:44px; padding:7px 7px 9px; gap:8px; }
+  #poster:not([data-export]) .legend-item { gap:4px; }
+  #poster:not([data-export]) .legend-item + .legend-item { padding-left:8px; }
+  #poster:not([data-export]) .legend-label,#poster:not([data-export]) .legend .how-item { font-size:10px; }
+  #poster:not([data-export]) .legend .unit { width:24px; height:24px; }
+  #poster:not([data-export]) .legend-sign { font-size:13px; }
+  #poster:not([data-export]) .legend .how { gap:6px; }
+  #poster:not([data-export]) .legend .how-item { gap:3px; }
+  #poster:not([data-export]) .legend .symbol { font-size:16px; }
   #poster:not([data-export]) .section-header { margin-bottom:12px; }
   #poster:not([data-export]) .section.test { margin-top:26px; }
   #poster:not([data-export]) .hero { row-gap:10px; }
   #poster:not([data-export]) .hero-meta { margin-bottom:2px; }
 }
-@media screen and (max-width:380px) {
-  #poster:not([data-export]) .legend { padding-inline:10px; }
-  #poster:not([data-export]) .legend-item { column-gap:6px; }
+@media screen and (max-width:390px) {
+  #poster:not([data-export]) .legend { padding-inline:5px; gap:6px; }
+  #poster:not([data-export]) .legend-item { gap:3px; }
+  #poster:not([data-export]) .legend-item + .legend-item { padding-left:6px; }
+  #poster:not([data-export]) .legend .unit { width:21px; height:21px; }
+  #poster:not([data-export]) .legend-label,#poster:not([data-export]) .legend .how-item { font-size:9px; }
+  #poster:not([data-export]) .legend .how { gap:4px; }
+  #poster:not([data-export]) .legend .how-item { gap:2px; }
 }
