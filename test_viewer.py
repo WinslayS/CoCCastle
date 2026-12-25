@@ -30,6 +30,20 @@ with sync_playwright() as p:
             assert page.locator('#poster .hero-range').is_visible()
             assert page.locator('#poster .brand-mark svg').is_visible()
             assert page.evaluate('JSON.stringify(window.ALL_VALIDATED_COMBINATIONS)')==baseline
+            spacing=page.evaluate("""(()=>{
+                const r=s=>document.querySelector(s).getBoundingClientRect();
+                const gaps={toolbar:r('.hero').top-r('.toolbar').bottom,legend:r('.legend').top-r('.hero').bottom,main:r('.section.main').top-r('.legend').bottom};
+                if(innerWidth<=700){
+                    const items=[...document.querySelectorAll('.legend-item')].map(e=>e.getBoundingClientRect());
+                    gaps.rows=items.slice(1).every((e,i)=>e.top>=items[i].bottom-1&&e.height>=47);
+                }else if(innerWidth<=1144){
+                    const how=r('.legend .how'), first=r('.legend-item');
+                    gaps.rows=how.top>=first.bottom+10;
+                }
+                return gaps;
+            })()""")
+            assert spacing['toolbar']>=12 and spacing['legend']>=15 and spacing['main']>=18,(width,cap,spacing)
+            assert spacing.get('rows',True),(width,cap,spacing)
             if width<=700:
                 assert page.locator('#poster .group .unit').first.evaluate('e=>e.getBoundingClientRect().width')>=41
                 assert page.evaluate("""(()=>{const a=document.querySelector('[data-cap][aria-pressed=true]').getBoundingClientRect(),b=document.querySelector('.switch').getBoundingClientRect();return a.left>=b.left-2&&a.right<=b.right+2})()"""),(width,cap,'active tab clipped')
