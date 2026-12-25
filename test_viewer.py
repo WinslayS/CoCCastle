@@ -40,6 +40,19 @@ with sync_playwright() as p:
                 gaps.posterWidth=r('#poster').width;
                 gaps.buttonHeight=r('#guide-switch button').height;
                 gaps.buttonFont=parseFloat(getComputedStyle(document.querySelector('#guide-switch button')).fontSize);
+                if(desktop){
+                    const style=s=>getComputedStyle(document.querySelector(s));
+                    const group=style('.group'), inactive=style('#guide-switch button[aria-pressed=false]');
+                    const active=style('#guide-switch button[aria-pressed=true]');
+                    gaps.unified=style('.toolbar').backgroundColor===style('#poster').backgroundColor
+                        &&style('.viewer-layout').backgroundColor===style('#poster').backgroundColor
+                        &&inactive.backgroundColor===group.backgroundColor
+                        &&inactive.borderTopColor===group.borderTopColor
+                        &&Math.abs(parseFloat(inactive.borderRadius)-parseFloat(group.borderRadius))<=1
+                        &&active.color===style('.section.main .section-title').color
+                        &&style('.toolbar-title').color===active.color
+                        &&style('#export').color===active.color;
+                }
                 const items=[...document.querySelectorAll('.legend-item')].map(e=>e.getBoundingClientRect());
                 const mid=e=>e.top+e.height/2;
                 gaps.rows=items.slice(1).every((e,i)=>Math.abs(mid(e)-mid(items[i]))<=2&&e.left>=items[i].right+5);
@@ -55,6 +68,7 @@ with sync_playwright() as p:
             assert spacing['rows'] and spacing['tabsFit'] and spacing['tabRows']==(8 if width>=701 else 2),(width,cap,spacing)
             assert spacing['aligned'],(width,cap,'sidebar and guide must align at top',spacing)
             if width>=701:
+                assert spacing['unified'],(width,cap,'sidebar must use guide styling',spacing)
                 assert 155<=spacing['sidebarWidth']<=257 and spacing['posterWidth']>=480,(width,cap,spacing)
                 if width>=1280:
                     assert spacing['sidebarWidth']>=230 and spacing['buttonHeight']>=53 and spacing['buttonFont']>=15,(width,cap,spacing)
