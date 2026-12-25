@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clan Castle Defense — CoCArmy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="toolbar" aria-label="Guide controls">
+  <div class="switch" role="group" aria-label="Town Hall">
+    <button data-cap="55" aria-pressed="false">TH17–18 <span>55 slots</span></button>
+    <button data-cap="60" aria-pressed="true">TH19 <span>60 slots</span></button>
+  </div>
+  <div class="actions"><button id="export" class="primary">↓ Save PNG</button></div>
+  <p id="status" role="status" hidden></p>
+</nav>
+<div class="poster-shell">
+<main id="poster" aria-label="Town Hall 19 Clan Castle defense infographic">
+  <header class="hero">
+    <div class="hero-meta">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h5v5h3V4h3v5h3V4h4v11l-9 5-9-5z"/><path fill="#f0ca85" d="M10 13h4v7h-4z"/></svg></span>
+      <span>CoCArmy</span><span class="brand-sep">/</span><span>Defense Guide</span>
+    </div>
+    <h1>CLAN CASTLE</h1>
+    <div class="hero-sub"><span id="hall-label">TH19</span><span class="dot"></span><span id="capacity-label">60 HOUSING SPACE</span></div>
+    <div class="hero-art" id="hero-art" data-halls="19"></div>
+  </header>
+  <div class="content">
+    <div class="legend" aria-label="How to read the infographic"></div>
+    <div id="sections"></div>
+  </div>
+</main>
+</div>
+<script src="combinations.js"></script>
+<script src="render.js"></script>
+</body>
+</html>

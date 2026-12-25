@@ -1,0 +1,102 @@
+{
+  "archer.webp": {
+    "path": "web/troops/archer_icon-64.webp",
+    "git_blob_sha": "60929b92a365e9ba878feeb161fe1a43f8366758",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/archer_icon-64.webp"
+  },
+  "balloon.webp": {
+    "path": "web/troops/balloon_icon-64.webp",
+    "git_blob_sha": "71c5435ae204f408a88549bf26aeb023ba18522a",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/balloon_icon-64.webp"
+  },
+  "furnace.webp": {
+    "path": "web/troops/furnace_icon-64.webp",
+    "git_blob_sha": "9ea273ddad5600b7cd065a4a109444f81ece33a6",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/furnace_icon-64.webp"
+  },
+  "goblin.webp": {
+    "path": "web/troops/goblin_icon-64.webp",
+    "git_blob_sha": "ea22eda9b8d87085f58b044591cc0d495d271623",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/goblin_icon-64.webp"
+  },
+  "headhunter.webp": {
+    "path": "web/troops/headhunter_icon-64.webp",
+    "git_blob_sha": "cb3933edb5612dee2ac825ae28b9d2d579a13199",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/headhunter_icon-64.webp"
+  },
+  "ice_golem.webp": {
+    "path": "web/troops/ice_golem_icon-64.webp",
+    "git_blob_sha": "7328d178fc844d7cd04253b7a98c90c49404552c",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/ice_golem_icon-64.webp"
+  },
+  "ice_hound.webp": {
+    "path": "web/troops/ice_hound_icon-64.webp",
+    "git_blob_sha": "11c02b5457ff5386f51f7a8aff3345d35156ea48",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/ice_hound_icon-64.webp"
+  },
+  "inferno_dragon.webp": {
+    "path": "web/troops/inferno_dragon_icon-64.webp",
+    "git_blob_sha": "9db8a4841175207a462521d45d877312a89c5ccc",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/inferno_dragon_icon-64.webp"
+  },
+  "lava_hound.webp": {
+    "path": "web/troops/lava_hound_icon-64.webp",
+    "git_blob_sha": "624745ec96d338d76c5b5d7a3482620c91480bd8",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/lava_hound_icon-64.webp"
+  },
+  "minion.webp": {
+    "path": "web/troops/minion_icon-64.webp",
+    "git_blob_sha": "d779afbba85885ce59ac5c1cf5f4e650fdecb70f",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/minion_icon-64.webp"
+  },
+  "rocket_balloon.webp": {
+    "path": "web/troops/rocket_balloon_icon-64.webp",
+    "git_blob_sha": "50237879e0656114aa919fcdc0ede90d93acf12f",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/rocket_balloon_icon-64.webp"
+  },
+  "super_dragon.webp": {
+    "path": "web/troops/super_dragon_icon-64.webp",
+    "git_blob_sha": "e85328902e5e1331d40d95d22f15afe2fe5e8f7c",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/super_dragon_icon-64.webp"
+  },
+  "super_minion.webp": {
+    "path": "web/troops/super_minion_icon-64.webp",
+    "git_blob_sha": "087e175113512ae48eb993ca86b84b3660fcfece",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/super_minion_icon-64.webp"
+  },
+  "super_witch.webp": {
+    "path": "web/troops/super_witch_icon-64.webp",
+    "git_blob_sha": "69153c1ae805af4caaaf131e4970b0ec998a65d3",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/super_witch_icon-64.webp"
+  },
+  "town_hall_19.webp": {
+    "path": "web/town_halls/town_hall_19-128.webp",
+    "git_blob_sha": "662055513d250a36f172f77934f2251c407708dd",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/town_halls/town_hall_19-128.webp"
+  },
+  "valkyrie.webp": {
+    "path": "web/troops/valkyrie_icon-64.webp",
+    "git_blob_sha": "c70a2ee0897ca678de9add6377dbc078169e07ba",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/valkyrie_icon-64.webp"
+  },
+  "witch.webp": {
+    "path": "web/troops/witch_icon-64.webp",
+    "git_blob_sha": "90e0471284825a22c69501c031bbe5cb3ef71257",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/witch_icon-64.webp"
+  },
+  "baby_dragon.webp": {
+    "path": "web/troops/baby_dragon_icon-64.webp",
+    "git_blob_sha": "013dc8b0442c8b792e1c137707b8229239d0c118",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/baby_dragon_icon-64.webp"
+  },
+  "town_hall_17.webp": {
+    "path": "web/town_halls/town_hall_17-64.webp",
+    "git_blob_sha": "1cdf34ff837b887e9aefb97ee11f3bcaa60265ee",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/town_halls/town_hall_17-64.webp"
+  },
+  "town_hall_18.webp": {
+    "path": "web/town_halls/town_hall_18-64.webp",
+    "git_blob_sha": "18cd951464b0d458114f01e4b82acfd5be5b1e76",
+    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/town_halls/town_hall_18-64.webp"
+  }
+}
