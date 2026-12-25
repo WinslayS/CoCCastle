@@ -18,7 +18,7 @@ with sync_playwright() as p:
     count=page.evaluate('Object.values(window.ALL_VALIDATED_COMBINATIONS).flat().length')
     assert count==153, count
     heights={}
-    for width in [1280,1024,820,701,700,440,390,360,320]:
+    for width in [1440,1280,1024,820,768,701,700,440,390,360,320]:
         page.set_viewport_size({'width':width,'height':900})
         for cap in caps:
             page.evaluate('(cap)=>window.renderGuide(cap)',cap)
@@ -32,7 +32,12 @@ with sync_playwright() as p:
             assert page.evaluate('JSON.stringify(window.ALL_VALIDATED_COMBINATIONS)')==baseline
             spacing=page.evaluate("""(()=>{
                 const r=s=>document.querySelector(s).getBoundingClientRect();
-                const gaps={toolbar:r('.hero').top-r('.toolbar').bottom,legend:r('.legend').top-r('.hero').bottom,main:r('.section.main').top-r('.legend').bottom};
+                const toolbar=r('.toolbar'), hero=r('.hero');
+                const desktop=innerWidth>=701;
+                const gaps={toolbar:desktop?hero.left-toolbar.right:hero.top-toolbar.bottom,legend:r('.legend').top-hero.bottom,main:r('.section.main').top-r('.legend').bottom};
+                gaps.aligned=!desktop||Math.abs(hero.top-toolbar.top)<=2;
+                gaps.sidebarWidth=toolbar.width;
+                gaps.posterWidth=r('#poster').width;
                 const items=[...document.querySelectorAll('.legend-item')].map(e=>e.getBoundingClientRect());
                 const mid=e=>e.top+e.height/2;
                 gaps.rows=items.slice(1).every((e,i)=>Math.abs(mid(e)-mid(items[i]))<=2&&e.left>=items[i].right+5);
@@ -45,7 +50,10 @@ with sync_playwright() as p:
                 return gaps;
             })()""")
             assert spacing['toolbar']>=12 and spacing['legend']>=15 and spacing['main']>=18,(width,cap,spacing)
-            assert spacing['rows'] and spacing['tabsFit'] and spacing['tabRows']==2,(width,cap,spacing)
+            assert spacing['rows'] and spacing['tabsFit'] and spacing['tabRows']==(8 if width>=701 else 2),(width,cap,spacing)
+            assert spacing['aligned'],(width,cap,'sidebar and guide must align at top',spacing)
+            if width>=701:
+                assert 130<=spacing['sidebarWidth']<=190 and spacing['posterWidth']>=480,(width,cap,spacing)
             if width>=390:
                 assert spacing['legendFits'],(width,cap,'legend must fit without scrolling',spacing)
             if width<=700:
@@ -55,10 +63,11 @@ with sync_playwright() as p:
                 assert page.evaluate("""(()=>{const a=document.querySelector('[data-cap][aria-pressed=true]').getBoundingClientRect(),b=document.querySelector('.switch').getBoundingClientRect();return a.left>=b.left-2&&a.right<=b.right+2})()"""),(width,cap,'active tab clipped')
             page.evaluate('window.scrollTo(0,500)')
             if page.evaluate('window.scrollY')>=20:
-                assert abs(page.locator('.toolbar').bounding_box()['y'])<=1,(width,cap,'toolbar not sticky')
+                expected_top=12 if width>=701 else 0
+                assert abs(page.locator('.toolbar').bounding_box()['y']-expected_top)<=1,(width,cap,'toolbar not sticky')
             page.evaluate('window.scrollTo(0,0)')
         print('Responsive layout:',width,'px, all 8 guides')
-    for width in [1280,390]:
+    for width in [1440,820,390]:
         page.set_viewport_size({'width':width,'height':900})
         page.evaluate('window.renderGuide(60)')
         with page.expect_download(timeout=30000) as d:
@@ -70,7 +79,7 @@ with sync_playwright() as p:
         dims=struct.unpack('>II',header[16:24])
         assert dims[0]==2240,dims
         heights[width]=dims[1]
-    assert heights[1280]==heights[390],heights
+    assert heights[1440]==heights[820]==heights[390],heights
     page.emulate_media(reduced_motion='reduce')
     assert page.locator('.unit img').first.evaluate('e=>getComputedStyle(e).transitionProperty')=='none'
     assert not errors,errors

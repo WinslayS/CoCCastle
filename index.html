@@ -10,7 +10,9 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="viewer-layout">
 <nav class="toolbar" aria-label="Guide controls">
+  <p class="toolbar-title" aria-hidden="true">Town Hall</p>
   <div class="switch" id="guide-switch" role="group" aria-label="Town Hall"></div>
   <div class="actions"><button id="export" class="primary" type="button" aria-label="Save guide as PNG"><span class="export-icon" aria-hidden="true">↓</span> <span class="export-label">Save PNG</span><span class="export-short" aria-hidden="true">PNG</span></button></div>
   <p id="status" role="status" hidden></p>
@@ -31,6 +33,7 @@
     <div id="sections"></div>
   </div>
 </main>
+</div>
 </div>
 <script src="combinations.js"></script>
 <script src="render.js"></script>
