@@ -18,7 +18,7 @@ with sync_playwright() as p:
     count=page.evaluate('Object.values(window.ALL_VALIDATED_COMBINATIONS).flat().length')
     assert count==153, count
     heights={}
-    for width in [1440,1280,1024,820,768,701,700,440,390,360,320]:
+    for width in [1920,1440,1280,1024,820,768,701,700,440,390,360,320]:
         page.set_viewport_size({'width':width,'height':900})
         for cap in caps:
             page.evaluate('(cap)=>window.renderGuide(cap)',cap)
@@ -38,6 +38,8 @@ with sync_playwright() as p:
                 gaps.aligned=!desktop||Math.abs(hero.top-toolbar.top)<=2;
                 gaps.sidebarWidth=toolbar.width;
                 gaps.posterWidth=r('#poster').width;
+                gaps.buttonHeight=r('#guide-switch button').height;
+                gaps.buttonFont=parseFloat(getComputedStyle(document.querySelector('#guide-switch button')).fontSize);
                 const items=[...document.querySelectorAll('.legend-item')].map(e=>e.getBoundingClientRect());
                 const mid=e=>e.top+e.height/2;
                 gaps.rows=items.slice(1).every((e,i)=>Math.abs(mid(e)-mid(items[i]))<=2&&e.left>=items[i].right+5);
@@ -53,7 +55,11 @@ with sync_playwright() as p:
             assert spacing['rows'] and spacing['tabsFit'] and spacing['tabRows']==(8 if width>=701 else 2),(width,cap,spacing)
             assert spacing['aligned'],(width,cap,'sidebar and guide must align at top',spacing)
             if width>=701:
-                assert 130<=spacing['sidebarWidth']<=190 and spacing['posterWidth']>=480,(width,cap,spacing)
+                assert 155<=spacing['sidebarWidth']<=257 and spacing['posterWidth']>=480,(width,cap,spacing)
+                if width>=1280:
+                    assert spacing['sidebarWidth']>=230 and spacing['buttonHeight']>=53 and spacing['buttonFont']>=15,(width,cap,spacing)
+                elif width<=1024:
+                    assert spacing['buttonHeight']>=47 and spacing['buttonFont']>=12,(width,cap,spacing)
             if width>=390:
                 assert spacing['legendFits'],(width,cap,'legend must fit without scrolling',spacing)
             if width<=700:
