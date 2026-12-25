@@ -29,6 +29,7 @@ with sync_playwright() as p:
             assert not bad,(width,cap,bad)
             assert page.locator('#poster .hero-range').is_visible()
             assert page.locator('#poster .brand-mark svg').is_visible()
+            assert page.evaluate("""[...document.querySelectorAll('.section-title,.toolbar-title')].every(e=>getComputedStyle(e,'::before').content==='none')"""), 'Decorative heading slash must be absent'
             assert page.evaluate('JSON.stringify(window.ALL_VALIDATED_COMBINATIONS)')==baseline
             spacing=page.evaluate("""(()=>{
                 const r=s=>document.querySelector(s).getBoundingClientRect();
