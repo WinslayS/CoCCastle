@@ -1,4 +1,4 @@
-# CoCArmy — Clan Castle Defense
+# CoCCastle — Clan Castle Defense
 
 Static HTML/CSS/JavaScript guide for TH8–19. Open `index.html` through a local static server or Vercel. No dependencies or backend required. `?slots=45` opens the corresponding guide. Save PNG exports only the selected infographic at 2× resolution. `python build_standalone.py clan_castle_local.html` rebuilds the fully embedded offline version.
 
@@ -30,3 +30,7 @@ Static HTML/CSS/JavaScript guide for TH8–19. Open `index.html` through a local
 
 `combinations.js` contains troop space, minimum receiving TH and guide blocks. Each block is a list of shared troops or a list of mutually exclusive alternatives. `render.js` expands and validates all choices; it rejects duplicates, unavailable troops, incorrect capacities and Archer fillers with Headhunters. `validated_combinations.json` is the current expanded snapshot. `styles.css` controls the visual layout, including the chamfered Hall art panel and adaptive group width.
 
+
+## Branding and responsive viewer
+
+The approved gold castle shield is available in `assets/brand/` (mark, stacked and horizontal SVGs for light and dark backgrounds). The viewer uses the inline mark and SVG favicon. On narrow displays the poster reflows without shrinking the whole infographic; the Town Hall selector stays sticky and scrolls horizontally on phones. Preview images fade in after decoding, respecting reduced-motion preferences. PNG export still uses the canonical 1120px poster at 2×, regardless of viewport. `clan_castle_local.html` embeds the updated viewer and favicon for offline use.

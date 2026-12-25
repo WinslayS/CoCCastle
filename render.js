@@ -37,9 +37,25 @@ const el = (tag, cls, text) => {
 function asset(id) {
   return (window.EMBEDDED_ASSETS && window.EMBEDDED_ASSETS[id]) || `assets/${id}.webp`;
 }
+// Reveal local images only when loaded/decoded; cached troops do not replay.
+const readyAssets=new Set();
+function setPreview(img,id){
+  const src=asset(id);
+  img.decoding='async';
+  if(!readyAssets.has(src))img.dataset.previewState='pending';
+  const reveal=()=>{
+    if(!img.complete||!img.naturalWidth)return;
+    const finish=()=>{if(img.naturalWidth){readyAssets.add(src);img.dataset.previewState='ready';}};
+    if(typeof img.decode==='function')img.decode().then(finish,finish);else finish();
+  };
+  img.addEventListener('load',reveal,{once:true});
+  img.addEventListener('error',()=>{img.dataset.previewState='error';},{once:true});
+  img.src=src;
+  if(img.complete&&img.naturalWidth)reveal();
+}
 function unit(id, n, showCount = true) {
   const e = el('span','unit');
-  const img = el('img'); img.src = asset(id); img.alt = TROOPS[id]?.name || id;
+  const img = el('img'); img.alt = TROOPS[id]?.name || id; setPreview(img,id);
   e.setAttribute('aria-label',`${TROOPS[id]?.name || id}${showCount ? ' ×'+n : ''}`);
   e.title = `${TROOPS[id]?.name || id}${showCount ? ' ×'+n : ''}`;
   e.append(img);
@@ -102,8 +118,16 @@ const poster = document.getElementById('poster');
 const allRecords = Object.fromEntries(Object.entries(GUIDES).map(([cap,guide])=>[cap,validate(guide.sections,Number(cap),guide.minTH)]));
 window.ALL_VALIDATED_COMBINATIONS = allRecords;
 function fitPoster() {
-  const shell=document.querySelector('.poster-shell');
-  poster.style.zoom = String(Math.min(1,shell.clientWidth/1120));
+  poster.style.removeProperty('zoom');
+  const toolbar=document.querySelector('.toolbar');
+  if(toolbar)document.documentElement.style.setProperty('--toolbar-height',Math.ceil(toolbar.getBoundingClientRect().height)+'px');
+}
+function revealActiveTab(){
+  const active=document.querySelector('[data-cap][aria-pressed="true"]');
+  const list=document.getElementById('guide-switch');
+  if(!active||!list)return;
+  const a=active.getBoundingClientRect(),b=list.getBoundingClientRect();
+  if(a.left<b.left||a.right>b.right)list.scrollLeft+=a.left-b.left-(b.width-a.width)/2;
 }
 function render(capacity=60) {
   if (!GUIDES[capacity]) throw Error('Unknown capacity');
@@ -117,7 +141,7 @@ function render(capacity=60) {
   const art=document.getElementById('hero-art');
   art.replaceChildren(); art.classList.toggle('dual',guide.halls.length>1);
   const halls=el('div','hero-halls');
-  for(const id of guide.halls){const img=el('img');img.src=asset(id);img.alt=id.replaceAll('_',' ');halls.append(img);}
+  for(const id of guide.halls){const img=el('img');img.alt=id.replaceAll('_',' ');setPreview(img,id);halls.append(img);}
   art.append(halls,el('div','hero-range',guide.label.replace(/^TH/,'')));
   document.querySelector('.legend').replaceChildren();fillLegend();
   const parent=document.getElementById('sections');parent.replaceChildren();
@@ -132,7 +156,7 @@ function render(capacity=60) {
     s.append(grid); parent.append(s);
   }
   for(const b of document.querySelectorAll('[data-cap]')) b.setAttribute('aria-pressed',String(Number(b.dataset.cap)===currentCapacity));
-  fitPoster();window.POSTER_READY=true;
+  fitPoster();revealActiveTab();window.POSTER_READY=true;
 }
 window.renderGuide=render;
 // Use a fully self-contained SVG (including raster assets and stylesheet), then
@@ -143,14 +167,18 @@ async function savePNG(){
   try {
     await document.fonts.ready;
     await Promise.all([...poster.querySelectorAll('img')].map(img=>img.decode()));
-    const clone=poster.cloneNode(true);clone.style.zoom='1';
+    const clone=poster.cloneNode(true);clone.style.zoom='1';clone.setAttribute('data-export','');
     const originals=[...poster.querySelectorAll('img')];
     await Promise.all([...clone.querySelectorAll('img')].map(async (im,i)=>{
       if(im.src.startsWith('data:')) return;
       const img=originals[i], c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);im.src=c.toDataURL();
     }));
     const css=window.EXPORT_STYLES || [...document.styleSheets].flatMap(sheet=>[...sheet.cssRules].map(r=>r.cssText)).join('\n');
-    const width=1120,height=poster.offsetHeight,scale=2;
+    // Measure the canonical desktop clone, not the reflowed mobile page.
+    const measure=document.createElement('div');measure.style.cssText='position:fixed;left:-20000px;top:0;width:1120px;visibility:hidden;pointer-events:none;';
+    measure.append(clone);document.body.append(measure);
+    const height=clone.offsetHeight;measure.remove();
+    const width=1120,scale=2;
     const wrapper=document.createElementNS('http://www.w3.org/1999/xhtml','div');wrapper.style.width=width+'px';wrapper.style.height=height+'px';
     // :root variables need to be on the XHTML wrapper within the SVG.
     const style=document.createElement('style');style.textContent=css.replace(':root','div.export-root')+'\n#poster{margin:0!important;zoom:1!important;}';wrapper.className='export-root';wrapper.append(style,clone);
@@ -168,9 +196,10 @@ const switcher=document.getElementById('guide-switch');
 for (const cap of Object.keys(GUIDES).map(Number).sort((a,b)=>b-a)) {
   const b=el('button',null,GUIDES[cap].label); b.type='button'; b.dataset.cap=cap;
   b.setAttribute('aria-pressed','false'); b.append(el('span',null,cap+' slots'));
-  b.addEventListener('click',()=>{render(cap);const url=new URL(location.href);url.searchParams.set('slots',cap);try{history.replaceState(null,'',url);}catch{}});
+  b.addEventListener('click',()=>{if(Number(b.dataset.cap)===currentCapacity)return;render(cap);window.scrollTo({top:0,behavior:'instant'});const url=new URL(location.href);url.searchParams.set('slots',cap);try{history.replaceState(null,'',url);}catch{}});
   switcher.append(b);
 }
 document.getElementById('export').addEventListener('click',savePNG);
-window.addEventListener('resize',fitPoster);
+window.addEventListener('resize',()=>{fitPoster();revealActiveTab();});
+if('ResizeObserver' in window)new ResizeObserver(fitPoster).observe(document.querySelector('.toolbar'));
 try {const cap=Number(new URLSearchParams(location.search).get('slots'));render(GUIDES[cap]?cap:60);} catch(e){poster.prepend(el('div','error',e.message));throw e;}

@@ -1,0 +1,58 @@
+"""Responsive viewer and canonical PNG smoke tests. Requires Playwright Chromium."""
+import struct
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from build_standalone import build
+
+root=Path(__file__).resolve().parent
+caps=[60,55,50,45,40,35,30,25]
+assert build()==(root/'clan_castle_local.html').read_text(encoding='utf-8'), 'Offline HTML is stale'
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    page=browser.new_page(viewport={'width':1280,'height':900},accept_downloads=True)
+    errors=[]
+    page.on('pageerror',lambda e: errors.append(str(e)))
+    page.goto((root/'clan_castle_local.html').as_uri())
+    page.wait_for_function('window.POSTER_READY === true')
+    baseline=page.evaluate('JSON.stringify(window.ALL_VALIDATED_COMBINATIONS)')
+    count=page.evaluate('Object.values(window.ALL_VALIDATED_COMBINATIONS).flat().length')
+    assert count==153, count
+    heights={}
+    for width in [1280,1024,820,701,700,440,390,360,320]:
+        page.set_viewport_size({'width':width,'height':900})
+        for cap in caps:
+            page.evaluate('(cap)=>window.renderGuide(cap)',cap)
+            page.evaluate('Promise.all([...document.querySelectorAll("#poster img")].map(img=>img.decode()))')
+            page.wait_for_function('[...document.querySelectorAll("#poster img")].every(i=>i.dataset.previewState==="ready")')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), (width,cap,'page overflow')
+            bad=page.evaluate("""[...document.querySelectorAll('#poster .group-content,#poster .choices,#poster .cluster,#poster .hero-meta,#poster .legend')].filter(e=>e.scrollWidth>e.clientWidth+4).map(e=>[e.className,e.closest('.group')?.dataset.group,e.scrollWidth,e.clientWidth])""")
+            assert not bad,(width,cap,bad)
+            assert page.locator('#poster .hero-range').is_visible()
+            assert page.locator('#poster .brand-mark svg').is_visible()
+            assert page.evaluate('JSON.stringify(window.ALL_VALIDATED_COMBINATIONS)')==baseline
+            if width<=700:
+                assert page.locator('#poster .group .unit').first.evaluate('e=>e.getBoundingClientRect().width')>=41
+                assert page.evaluate("""(()=>{const a=document.querySelector('[data-cap][aria-pressed=true]').getBoundingClientRect(),b=document.querySelector('.switch').getBoundingClientRect();return a.left>=b.left-2&&a.right<=b.right+2})()"""),(width,cap,'active tab clipped')
+            page.evaluate('window.scrollTo(0,500)')
+            if page.evaluate('window.scrollY')>=20:
+                assert abs(page.locator('.toolbar').bounding_box()['y'])<=1,(width,cap,'toolbar not sticky')
+            page.evaluate('window.scrollTo(0,0)')
+        print('Responsive layout:',width,'px, all 8 guides')
+    for width in [1280,390]:
+        page.set_viewport_size({'width':width,'height':900})
+        page.evaluate('window.renderGuide(60)')
+        with page.expect_download(timeout=30000) as d:
+            page.locator('#export').click()
+        path=d.value.path()
+        with open(path,'rb') as f:
+            header=f.read(24)
+        assert header[:8]==b'\x89PNG\r\n\x1a\n'
+        dims=struct.unpack('>II',header[16:24])
+        assert dims[0]==2240,dims
+        heights[width]=dims[1]
+    assert heights[1280]==heights[390],heights
+    page.emulate_media(reduced_motion='reduce')
+    assert page.locator('.unit img').first.evaluate('e=>getComputedStyle(e).transitionProperty')=='none'
+    assert not errors,errors
+    browser.close()
+    print('Canonical export and reduced motion passed',heights)
