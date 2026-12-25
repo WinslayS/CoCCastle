@@ -309,8 +309,14 @@ html { scroll-padding-top:calc(var(--toolbar-height) + 10px); }
    The standalone PNG clone is outside this container and retains 1120px. */
 .toolbar-title { display:none; }
 @media screen {
-  .viewer-layout { max-width:1416px; margin-inline:auto; }
+  .viewer-layout { max-width:1416px; margin-inline:auto; background:transparent; }
   .poster-shell { container:poster-view / inline-size; }
+  /* A single real border belongs to the poster itself. The shell only
+     establishes the responsive width; it must not draw a second frame. */
+  .viewer-layout .poster-shell { border:0; box-shadow:none; background:transparent; }
+  .viewer-layout .poster-shell > #poster:not([data-export]) {
+    border:1px solid var(--line); border-radius:9px; overflow:hidden;
+  }
 }
 @media screen and (min-width:701px) {
   html { scroll-padding-top:12px; }
@@ -320,15 +326,15 @@ html { scroll-padding-top:calc(var(--toolbar-height) + 10px); }
     align-items:start;
     justify-content:center;
     gap:clamp(14px,1.6vw,24px);
-    background:var(--page);
-    box-shadow:inset 0 0 0 1px #252b35;
+    background:transparent;
+    box-shadow:none;
   }
   .viewer-layout .poster-shell { width:100%; min-width:0; margin:0; }
   .viewer-layout .toolbar {
     position:sticky; top:12px; align-self:start;
     width:100%; margin:0;
     display:flex; flex-direction:column; align-items:stretch; gap:14px;
-    padding:14px; background:var(--page); border:1px solid transparent; border-radius:0;
+    padding:14px; background:var(--page); border:1px solid var(--line); border-radius:9px;
     max-height:calc(100dvh - 24px); overflow-y:auto; scrollbar-width:thin;
   }
   .toolbar-title {

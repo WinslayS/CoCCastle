@@ -46,13 +46,28 @@ with sync_playwright() as p:
                     const group=style('.group'), inactive=style('#guide-switch button[aria-pressed=false]');
                     const active=style('#guide-switch button[aria-pressed=true]');
                     gaps.unified=style('.toolbar').backgroundColor===style('#poster').backgroundColor
-                        &&style('.viewer-layout').backgroundColor===style('#poster').backgroundColor
+                        &&style('.viewer-layout').backgroundColor==='rgba(0, 0, 0, 0)'
                         &&inactive.backgroundColor===group.backgroundColor
                         &&inactive.borderTopColor===group.borderTopColor
                         &&Math.abs(parseFloat(inactive.borderRadius)-parseFloat(group.borderRadius))<=1
                         &&active.color===style('.section.main .section-title').color
                         &&style('.toolbar-title').color===active.color
                         &&style('#export').color===active.color;
+                }
+                const cs=s=>getComputedStyle(document.querySelector(s));
+                const poster=r('#poster'), shell=r('.poster-shell');
+                const frame=cs('#poster'), outer=cs('.viewer-layout'), shellStyle=cs('.poster-shell');
+                const border=(s,color)=>['Top','Right','Bottom','Left'].every(side=>s['border'+side+'Width']==='1px'&&s['border'+side+'Style']==='solid'&&s['border'+side+'Color']===color);
+                const noBorder=s=>['Top','Right','Bottom','Left'].every(side=>parseFloat(s['border'+side+'Width'])===0);
+                gaps.frame=outer.boxShadow==='none'&&noBorder(outer)&&noBorder(shellStyle)&&shellStyle.boxShadow==='none'
+                    &&border(frame,cs('.group').borderTopColor)
+                    &&Math.abs(poster.left-shell.left)<1&&Math.abs(poster.right-shell.right)<1
+                    &&Math.abs(hero.left-poster.left-1)<1&&Math.abs(poster.right-hero.right-1)<1
+                    &&cs('.hero').borderBottomWidth==='3px'&&cs('.hero').borderBottomStyle==='solid';
+                if(desktop){
+                    const menu=cs('.toolbar');
+                    gaps.frame=gaps.frame&&border(menu,frame.borderTopColor)&&menu.borderRadius===frame.borderRadius
+                        &&menu.boxShadow==='none'&&outer.backgroundColor==='rgba(0, 0, 0, 0)';
                 }
                 const items=[...document.querySelectorAll('.legend-item')].map(e=>e.getBoundingClientRect());
                 const mid=e=>e.top+e.height/2;
@@ -68,6 +83,7 @@ with sync_playwright() as p:
             assert spacing['toolbar']>=12 and spacing['legend']>=15 and spacing['main']>=18,(width,cap,spacing)
             assert spacing['rows'] and spacing['tabsFit'] and spacing['tabRows']==(8 if width>=701 else 2),(width,cap,spacing)
             assert spacing['aligned'],(width,cap,'sidebar and guide must align at top',spacing)
+            assert spacing['frame'],(width,cap,'single continuous frame and hero divider',spacing)
             if width>=701:
                 assert spacing['unified'],(width,cap,'sidebar must use guide styling',spacing)
                 assert 155<=spacing['sidebarWidth']<=257 and spacing['posterWidth']>=480,(width,cap,spacing)
@@ -88,6 +104,14 @@ with sync_playwright() as p:
                 assert abs(page.locator('.toolbar').bounding_box()['y']-expected_top)<=1,(width,cap,'toolbar not sticky')
             page.evaluate('window.scrollTo(0,0)')
         print('Responsive layout:',width,'px, all 8 guides')
+    assert page.evaluate("""(()=>{
+        const clone=document.getElementById('poster').cloneNode(true);
+        clone.setAttribute('data-export','');
+        document.body.append(clone);
+        const s=getComputedStyle(clone);
+        const ok=s.borderTopWidth==='1px'&&s.borderTopColor==='rgb(37, 43, 53)'&&s.borderRadius==='0px'&&clone.offsetWidth===1120;
+        clone.remove();return ok;
+    })()"""), 'Canonical PNG frame must remain unchanged'
     for width in [1440,820,390]:
         page.set_viewport_size({'width':width,'height':900})
         page.evaluate('window.renderGuide(60)')
