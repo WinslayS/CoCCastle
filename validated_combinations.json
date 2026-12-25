@@ -1,4 +1,1028 @@
 {
+  "25": [
+    {
+      "section": "MAIN",
+      "group": "01",
+      "variant": 1,
+      "capacity": 25,
+      "units": {
+        "dragon": 1,
+        "wizard": 1,
+        "archer": 1
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "01",
+      "variant": 2,
+      "capacity": 25,
+      "units": {
+        "dragon": 1,
+        "balloon": 1
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "02",
+      "variant": 1,
+      "capacity": 25,
+      "units": {
+        "baby_dragon": 1,
+        "wizard": 1,
+        "archer": 11
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "02",
+      "variant": 2,
+      "capacity": 25,
+      "units": {
+        "baby_dragon": 1,
+        "witch": 1,
+        "archer": 3
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "03",
+      "variant": 1,
+      "capacity": 25,
+      "units": {
+        "furnace": 1,
+        "archer": 7
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "01",
+      "variant": 1,
+      "capacity": 25,
+      "units": {
+        "baby_dragon": 1,
+        "ice_golem": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "02",
+      "variant": 1,
+      "capacity": 25,
+      "units": {
+        "witch": 1,
+        "valkyrie": 1,
+        "balloon": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "03",
+      "variant": 1,
+      "capacity": 25,
+      "units": {
+        "ice_golem": 1,
+        "archer": 10
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "04",
+      "variant": 1,
+      "capacity": 25,
+      "units": {
+        "witch": 2,
+        "archer": 1
+      }
+    }
+  ],
+  "30": [
+    {
+      "section": "MAIN",
+      "group": "01",
+      "variant": 1,
+      "capacity": 30,
+      "units": {
+        "witch": 1,
+        "archer": 18
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "01",
+      "variant": 2,
+      "capacity": 30,
+      "units": {
+        "witch": 2,
+        "archer": 6
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "02",
+      "variant": 1,
+      "capacity": 30,
+      "units": {
+        "baby_dragon": 1,
+        "witch": 1,
+        "valkyrie": 1
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "03",
+      "variant": 1,
+      "capacity": 30,
+      "units": {
+        "witch": 1,
+        "furnace": 1
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "04",
+      "variant": 1,
+      "capacity": 30,
+      "units": {
+        "archer": 30
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "01",
+      "variant": 1,
+      "capacity": 30,
+      "units": {
+        "lava_hound": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "02",
+      "variant": 1,
+      "capacity": 30,
+      "units": {
+        "ice_golem": 2
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "03",
+      "variant": 1,
+      "capacity": 30,
+      "units": {
+        "witch": 2,
+        "headhunter": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "04",
+      "variant": 1,
+      "capacity": 30,
+      "units": {
+        "ice_golem": 1,
+        "headhunter": 2,
+        "goblin": 3
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "05",
+      "variant": 1,
+      "capacity": 30,
+      "units": {
+        "dragon": 1,
+        "baby_dragon": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "06",
+      "variant": 1,
+      "capacity": 30,
+      "units": {
+        "furnace": 1,
+        "headhunter": 1,
+        "goblin": 6
+      }
+    }
+  ],
+  "35": [
+    {
+      "section": "MAIN",
+      "group": "01",
+      "variant": 1,
+      "capacity": 35,
+      "units": {
+        "baby_dragon": 1,
+        "valkyrie": 1,
+        "witch": 1,
+        "archer": 5
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "02",
+      "variant": 1,
+      "capacity": 35,
+      "units": {
+        "witch": 2,
+        "archer": 11
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "02",
+      "variant": 2,
+      "capacity": 35,
+      "units": {
+        "witch": 2,
+        "headhunter": 1,
+        "goblin": 5
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "03",
+      "variant": 1,
+      "capacity": 35,
+      "units": {
+        "super_minion": 1,
+        "headhunter": 2,
+        "goblin": 11
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "04",
+      "variant": 1,
+      "capacity": 35,
+      "units": {
+        "furnace": 1,
+        "witch": 1,
+        "archer": 5
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "04",
+      "variant": 2,
+      "capacity": 35,
+      "units": {
+        "furnace": 1,
+        "rocket_balloon": 2,
+        "archer": 1
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "05",
+      "variant": 1,
+      "capacity": 35,
+      "units": {
+        "lava_hound": 1,
+        "archer": 5
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "05",
+      "variant": 2,
+      "capacity": 35,
+      "units": {
+        "lava_hound": 1,
+        "balloon": 1
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "06",
+      "variant": 1,
+      "capacity": 35,
+      "units": {
+        "ice_golem": 1,
+        "furnace": 1,
+        "minion": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "01",
+      "variant": 1,
+      "capacity": 35,
+      "units": {
+        "ice_golem": 2,
+        "archer": 5
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "02",
+      "variant": 1,
+      "capacity": 35,
+      "units": {
+        "ice_golem": 1,
+        "inferno_dragon": 1,
+        "archer": 5
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "02",
+      "variant": 2,
+      "capacity": 35,
+      "units": {
+        "inferno_dragon": 2,
+        "archer": 5
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "03",
+      "variant": 1,
+      "capacity": 35,
+      "units": {
+        "super_minion": 2,
+        "rocket_balloon": 1,
+        "archer": 3
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "04",
+      "variant": 1,
+      "capacity": 35,
+      "units": {
+        "furnace": 1,
+        "baby_dragon": 1,
+        "archer": 7
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "05",
+      "variant": 1,
+      "capacity": 35,
+      "units": {
+        "dragon": 1,
+        "ice_golem": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "06",
+      "variant": 1,
+      "capacity": 35,
+      "units": {
+        "electro_titan": 1,
+        "archer": 3
+      }
+    }
+  ],
+  "40": [
+    {
+      "section": "MAIN",
+      "group": "01",
+      "variant": 1,
+      "capacity": 40,
+      "units": {
+        "lava_hound": 1,
+        "archer": 10
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "01",
+      "variant": 2,
+      "capacity": 40,
+      "units": {
+        "lava_hound": 1,
+        "baby_dragon": 1
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "02",
+      "variant": 1,
+      "capacity": 40,
+      "units": {
+        "super_minion": 2,
+        "headhunter": 2,
+        "goblin": 4
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "03",
+      "variant": 1,
+      "capacity": 40,
+      "units": {
+        "witch": 2,
+        "headhunter": 2,
+        "goblin": 4
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "04",
+      "variant": 1,
+      "capacity": 40,
+      "units": {
+        "ice_golem": 1,
+        "headhunter": 3,
+        "goblin": 7
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "05",
+      "variant": 1,
+      "capacity": 40,
+      "units": {
+        "ice_golem": 1,
+        "furnace": 1,
+        "balloon": 1,
+        "minion": 1
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "05",
+      "variant": 2,
+      "capacity": 40,
+      "units": {
+        "ice_golem": 1,
+        "furnace": 1,
+        "headhunter": 1,
+        "goblin": 1
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "06",
+      "variant": 1,
+      "capacity": 40,
+      "units": {
+        "super_dragon": 1
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "07",
+      "variant": 1,
+      "capacity": 40,
+      "units": {
+        "furnace": 1,
+        "witch": 1,
+        "headhunter": 1,
+        "goblin": 4
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "01",
+      "variant": 1,
+      "capacity": 40,
+      "units": {
+        "ice_hound": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "02",
+      "variant": 1,
+      "capacity": 40,
+      "units": {
+        "ice_golem": 1,
+        "witch": 2,
+        "archer": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "03",
+      "variant": 1,
+      "capacity": 40,
+      "units": {
+        "ice_golem": 2,
+        "baby_dragon": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "03",
+      "variant": 2,
+      "capacity": 40,
+      "units": {
+        "ice_golem": 2,
+        "headhunter": 1,
+        "goblin": 4
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "04",
+      "variant": 1,
+      "capacity": 40,
+      "units": {
+        "ice_golem": 1,
+        "inferno_dragon": 1,
+        "archer": 10
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "05",
+      "variant": 1,
+      "capacity": 40,
+      "units": {
+        "super_minion": 2,
+        "rocket_balloon": 1,
+        "headhunter": 1,
+        "goblin": 2
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "06",
+      "variant": 1,
+      "capacity": 40,
+      "units": {
+        "furnace": 1,
+        "headhunter": 2,
+        "goblin": 10
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "07",
+      "variant": 1,
+      "capacity": 40,
+      "units": {
+        "super_miner": 1,
+        "ice_golem": 1,
+        "archer": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "08",
+      "variant": 1,
+      "capacity": 40,
+      "units": {
+        "electro_titan": 1,
+        "minion": 4
+      }
+    }
+  ],
+  "45": [
+    {
+      "section": "MAIN",
+      "group": "01",
+      "variant": 1,
+      "capacity": 45,
+      "units": {
+        "ice_golem": 1,
+        "furnace": 1,
+        "witch": 1
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "01",
+      "variant": 2,
+      "capacity": 45,
+      "units": {
+        "ice_golem": 1,
+        "furnace": 1,
+        "headhunter": 2
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "02",
+      "variant": 1,
+      "capacity": 45,
+      "units": {
+        "super_minion": 2,
+        "headhunter": 3,
+        "goblin": 3
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "02",
+      "variant": 2,
+      "capacity": 45,
+      "units": {
+        "super_minion": 2,
+        "headhunter": 2,
+        "goblin": 9
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "02",
+      "variant": 3,
+      "capacity": 45,
+      "units": {
+        "super_minion": 2,
+        "headhunter": 1,
+        "ice_golem": 1
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "03",
+      "variant": 1,
+      "capacity": 45,
+      "units": {
+        "lava_hound": 1,
+        "headhunter": 2,
+        "goblin": 3
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "04",
+      "variant": 1,
+      "capacity": 45,
+      "units": {
+        "ice_golem": 1,
+        "witch": 1,
+        "headhunter": 2,
+        "goblin": 6
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "05",
+      "variant": 1,
+      "capacity": 45,
+      "units": {
+        "furnace": 2,
+        "headhunter": 1,
+        "goblin": 3
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "06",
+      "variant": 1,
+      "capacity": 45,
+      "units": {
+        "ice_golem": 3
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "07",
+      "variant": 1,
+      "capacity": 45,
+      "units": {
+        "furnace": 1,
+        "witch": 1,
+        "headhunter": 2,
+        "goblin": 3
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "01",
+      "variant": 1,
+      "capacity": 45,
+      "units": {
+        "ice_golem": 2,
+        "inferno_dragon": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "01",
+      "variant": 2,
+      "capacity": 45,
+      "units": {
+        "lava_hound": 1,
+        "inferno_dragon": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "02",
+      "variant": 1,
+      "capacity": 45,
+      "units": {
+        "super_dragon": 1,
+        "archer": 5
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "02",
+      "variant": 2,
+      "capacity": 45,
+      "units": {
+        "super_dragon": 1,
+        "balloon": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "03",
+      "variant": 1,
+      "capacity": 45,
+      "units": {
+        "ice_golem": 2,
+        "witch": 1,
+        "archer": 3
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "03",
+      "variant": 2,
+      "capacity": 45,
+      "units": {
+        "ice_golem": 2,
+        "super_minion": 1,
+        "archer": 3
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "04",
+      "variant": 1,
+      "capacity": 45,
+      "units": {
+        "super_minion": 3,
+        "headhunter": 1,
+        "goblin": 3
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "04",
+      "variant": 2,
+      "capacity": 45,
+      "units": {
+        "super_minion": 2,
+        "rocket_balloon": 2,
+        "archer": 5
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "05",
+      "variant": 1,
+      "capacity": 45,
+      "units": {
+        "lava_hound": 1,
+        "rocket_balloon": 1,
+        "headhunter": 1,
+        "goblin": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "06",
+      "variant": 1,
+      "capacity": 45,
+      "units": {
+        "super_miner": 1,
+        "ice_golem": 1,
+        "headhunter": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "07",
+      "variant": 1,
+      "capacity": 45,
+      "units": {
+        "electro_titan": 1,
+        "witch": 1,
+        "archer": 1
+      }
+    }
+  ],
+  "50": [
+    {
+      "section": "MAIN",
+      "group": "01",
+      "variant": 1,
+      "capacity": 50,
+      "units": {
+        "ice_golem": 2,
+        "furnace": 1,
+        "archer": 2
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "01",
+      "variant": 2,
+      "capacity": 50,
+      "units": {
+        "ice_golem": 2,
+        "furnace": 1,
+        "minion": 1
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "02",
+      "variant": 1,
+      "capacity": 50,
+      "units": {
+        "ice_golem": 1,
+        "furnace": 1,
+        "headhunter": 2,
+        "goblin": 5
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "02",
+      "variant": 2,
+      "capacity": 50,
+      "units": {
+        "ice_golem": 1,
+        "furnace": 1,
+        "rocket_balloon": 2,
+        "archer": 1
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "03",
+      "variant": 1,
+      "capacity": 50,
+      "units": {
+        "furnace": 2,
+        "archer": 14
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "04",
+      "variant": 1,
+      "capacity": 50,
+      "units": {
+        "ice_golem": 3,
+        "archer": 5
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "05",
+      "variant": 1,
+      "capacity": 50,
+      "units": {
+        "furnace": 1,
+        "witch": 1,
+        "headhunter": 2,
+        "goblin": 8
+      }
+    },
+    {
+      "section": "MAIN",
+      "group": "06",
+      "variant": 1,
+      "capacity": 50,
+      "units": {
+        "ice_golem": 2,
+        "headhunter": 2,
+        "rocket_balloon": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "01",
+      "variant": 1,
+      "capacity": 50,
+      "units": {
+        "ice_hound": 1,
+        "baby_dragon": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "01",
+      "variant": 2,
+      "capacity": 50,
+      "units": {
+        "super_dragon": 1,
+        "baby_dragon": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "02",
+      "variant": 1,
+      "capacity": 50,
+      "units": {
+        "witch": 4,
+        "archer": 2
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "03",
+      "variant": 1,
+      "capacity": 50,
+      "units": {
+        "witch": 2,
+        "furnace": 1,
+        "rocket_balloon": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "04",
+      "variant": 1,
+      "capacity": 50,
+      "units": {
+        "ice_golem": 1,
+        "inferno_dragon": 1,
+        "witch": 1,
+        "rocket_balloon": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "04",
+      "variant": 2,
+      "capacity": 50,
+      "units": {
+        "ice_golem": 1,
+        "inferno_dragon": 2,
+        "archer": 5
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "05",
+      "variant": 1,
+      "capacity": 50,
+      "units": {
+        "ice_golem": 2,
+        "archer": 20
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "06",
+      "variant": 1,
+      "capacity": 50,
+      "units": {
+        "super_miner": 1,
+        "furnace": 1,
+        "rocket_balloon": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "06",
+      "variant": 2,
+      "capacity": 50,
+      "units": {
+        "super_miner": 2,
+        "archer": 2
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "07",
+      "variant": 1,
+      "capacity": 50,
+      "units": {
+        "super_minion": 4,
+        "minion": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "08",
+      "variant": 1,
+      "capacity": 50,
+      "units": {
+        "furnace": 1,
+        "super_minion": 2,
+        "archer": 8
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "09",
+      "variant": 1,
+      "capacity": 50,
+      "units": {
+        "lava_hound": 1,
+        "headhunter": 2,
+        "goblin": 8
+      }
+    }
+  ],
   "55": [
     {
       "section": "MAIN",
@@ -285,6 +1309,41 @@
       "units": {
         "archer": 55
       }
+    },
+    {
+      "section": "TEST",
+      "group": "10",
+      "variant": 1,
+      "capacity": 55,
+      "units": {
+        "ice_golem": 2,
+        "super_miner": 1,
+        "archer": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "10",
+      "variant": 2,
+      "capacity": 55,
+      "units": {
+        "super_miner": 2,
+        "headhunter": 1,
+        "goblin": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "11",
+      "variant": 1,
+      "capacity": 55,
+      "units": {
+        "ice_golem": 1,
+        "inferno_dragon": 1,
+        "witch": 1,
+        "headhunter": 2,
+        "goblin": 1
+      }
     }
   ],
   "60": [
@@ -568,6 +1627,39 @@
       "units": {
         "furnace": 3,
         "archer": 6
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "09",
+      "variant": 1,
+      "capacity": 60,
+      "units": {
+        "ice_golem": 2,
+        "super_miner": 1,
+        "headhunter": 1
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "09",
+      "variant": 2,
+      "capacity": 60,
+      "units": {
+        "super_miner": 2,
+        "headhunter": 2
+      }
+    },
+    {
+      "section": "TEST",
+      "group": "10",
+      "variant": 1,
+      "capacity": 60,
+      "units": {
+        "ice_golem": 1,
+        "inferno_dragon": 1,
+        "witch": 2,
+        "headhunter": 1
       }
     }
   ]

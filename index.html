@@ -8,10 +8,7 @@
 </head>
 <body>
 <nav class="toolbar" aria-label="Guide controls">
-  <div class="switch" role="group" aria-label="Town Hall">
-    <button data-cap="55" aria-pressed="false">TH17–18 <span>55 slots</span></button>
-    <button data-cap="60" aria-pressed="true">TH19 <span>60 slots</span></button>
-  </div>
+  <div class="switch" id="guide-switch" role="group" aria-label="Town Hall"></div>
   <div class="actions"><button id="export" class="primary">↓ Save PNG</button></div>
   <p id="status" role="status" hidden></p>
 </nav>
@@ -24,7 +21,7 @@
     </div>
     <h1>CLAN CASTLE</h1>
     <div class="hero-sub"><span id="hall-label">TH19</span><span class="dot"></span><span id="capacity-label">60 HOUSING SPACE</span></div>
-    <div class="hero-art" id="hero-art" data-halls="19"></div>
+    <div class="hero-art" id="hero-art"></div>
   </header>
   <div class="content">
     <div class="legend" aria-label="How to read the infographic"></div>

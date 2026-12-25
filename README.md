@@ -1,29 +1,32 @@
 # CoCArmy — Clan Castle Defense
 
-Локальный мини-сайт для двух подборок: TH17–18 (55 мест) и TH19 (60 мест).
+Static HTML/CSS/JavaScript guide for TH8–19. Open `index.html` through a local static server or Vercel. No dependencies or backend required. `?slots=45` opens the corresponding guide. Save PNG exports only the selected infographic at 2× resolution. `python build_standalone.py clan_castle_local.html` rebuilds the fully embedded offline version.
 
-## Запуск
-Откройте **clan_castle_local.html** в Chrome или Edge: это готовый автономный файл со всеми изображениями, CSS и JS внутри. Сервер, интернет, npm и установка зависимостей не нужны. Выберите ратушу и нажмите **Save PNG**. Экспортируется только инфографика без панели управления и футера, с шириной 2240 px. Прямые ссылки с `?slots=55` или `?slots=60` выбирают подборку при загрузке. Проверено в Chromium; другие браузеры отдельно не тестировались.
+## Guides (December 2026)
 
-## Редактирование
-- `combinations.js` — два набора составов, вместимость войск, альтернативы. Общие блоки складываются, из каждого блока `choose` выбирается ровно один вариант.
-- `styles.css` — оформление.
-- `render.js` — проверка вместимости, уникальности состава, правила заполнения и экспорт.
-- `index.html` — раздельный редактируемый HTML.
-- `assets/` — настоящие игровые WebP из CoCImage. `asset_sources.json` содержит пути и Git blob SHA.
-- `validated_combinations.json` — развернутые составы обеих подборок.
+| TH | Max CC spaces | MAIN | TEST |
+|---|---:|---:|---:|
+| 19 | 60 | 15 | 14 |
+| 17–18 | 55 | 15 | 14 |
+| 15–16 | 50 | 8 | 12 |
+| 13–14 | 45 | 10 | 11 |
+| 12 | 40 | 9 | 9 |
+| 10–11 | 35 | 9 | 7 |
+| 9 | 30 | 5 | 6 |
+| 8 | 25 | 5 | 4 |
 
-После правок выполните `python build_standalone.py clan_castle_local.html`, чтобы собрать один новый HTML. Python использует только стандартную библиотеку. Можно также работать с раздельными файлами: `python -m http.server 8000`, затем открыть http://localhost:8000/index.html. Автономный HTML предпочтителен для открытия с диска и экспорта. Дополнительный скрипт `export_png.py` экспортирует один или оба плаката через Playwright (необязательная зависимость).
+153 unique variants across the eight guides. MAIN indicates recommended candidates based on contemporary guides and previous CoCArmy curation, not an independently measured win-rate ranking. TEST is situational or experimental. The high-TH guides retain the previously agreed 52 variants and add six experiments. The lower-TH guides combine fresh published recommendations, previously discussed candidates and clearly experimental adaptations. Fillers with Headhunters use Goblins instead of Archers. Electro Dragon and Meteor Golem are excluded; Electro Titan is low-TH TEST only.
 
-## Составы и проверка
-TH19: сохранены все 26 ранее согласованных составов. TH17–18: 26 составов, из них 15 MAIN и 11 TEST. MAIN объединяет прежний гайд на 55 мест и рекомендации из источников, но не означает доказанную статистическую эффективность. TEST — гипотезы и более ситуативные варианты, включая 4 заданных пользователем эксперимента. Гоблины предпочтительны для оставшегося места рядом с Headhunter. Filler swaps: 2 Archers = 2 Goblins = 1 Minion по вместимости, не по боевой эффективности.
+## Rules and sources
 
-### Источники дополнительных вариантов на 55 мест (25.12.2026)
-- AllClash: https://www.allclash.com/best-clan-war-defending-troops/ — TH17/18, опубликованные составы баз, которые авторы описывают как протестированные: 1 Ice Golem + 2 Furnaces + 4 Archers; 2 Ice Golems + Furnace + 7 Archers; 1 Ice Golem + Furnace + 2 Rocket Balloons + 1 Headhunter; 1 Ice Golem + Furnace + 3 Headhunters + 4 Archers; 1 Ice Golem + Furnace + 2 Rocket Balloons + 6 Archers; 2 Ice Golems + 2 Witches + 1 Goblin. Где предусмотрено, Archer заменен на Goblin по пользовательскому правилу.
-- COCWarBase: https://cocwarbase.com/best-defensive-clan-castle-troops/ — 2 Ice Golems + Furnace + Balloon + Minion.
-- Reddit: https://www.reddit.com/r/ClashOfClans/comments/1wlccek — опыт с четырьмя Super Minions, Balloon и Minion.
-- Reddit: https://www.reddit.com/r/ClashOfClans/comments/1ro230i — 55 Archers как эксперимент против некоторых атак.
-- Reddit: https://www.reddit.com/r/ClashOfClans/comments/1r5sqtx/best_clan_castle_troops_against_throwers/ — опыт Ice Hound + Ice Golem.
-- TH17/18 base recommendation: https://cocbaseslayouts.com/town-hall-18/trophy-base-2526k/ — 2 Ice Golems + Super Minion + Headhunter + 7 Archers, в подборке Goblins вместо Archers.
+- The capacity and troop availability are validated for the *lowest* TH in each group and the max-level Clan Castle at that TH. Ordinary troops can be donated above their training unlock (sometimes at level 1); Super Troops are subject to the receiver's base troop level cap. This is not a per-account check of an unupgraded Castle.
+- Supercell donation rules (including wars): https://supercell.com/en/games/clashofclans/blog/news/clan-castle-troop-donation-changes-2/
+- Super Troop minimum receiving TH and housing space: https://clash-of-clans.1337wiki.com/super-troops/
+- Current source recommendations: https://www.allclash.com/best-clan-war-defending-troops/ ; https://coc.tools/cc-defense ; https://cocwarbase.com/best-defensive-clan-castle-troops/ ; https://blueprintcoc.com/blogs/clash-of-clans-faqs/best-clan-castle-combo-every-town-hall ; https://www.clash.ninja/guides/what-defending-clan-castle-troops-should-you-use
+- A defense result depends on the base, troop levels, attack and game mode. No comparative in-game testing by CoCArmy is claimed here.
+- Icons: WinslayS/CoCImage WebP assets, sourced from a community archive of Clash of Clans art. Game art © Supercell; unofficial fan content. See asset_sources.json.
 
-Не проводились собственные атаки в игре. Проверка вместимости не равнозначна проверке эффективности. TH17/18 используют одинаковую максимальную вместимость войск; не утверждается, что атаки на обоих уровнях одинаковы. Все изображения относятся к игровому фан-контенту Supercell; источник — CoCImage (сторонний архив). Game art © Supercell; это не официальный продукт Supercell.
+## Editing
+
+`combinations.js` contains troop space, minimum receiving TH and guide blocks. Each block is a list of shared troops or a list of mutually exclusive alternatives. `render.js` expands and validates all choices; it rejects duplicates, unavailable troops, incorrect capacities and Archer fillers with Headhunters. `validated_combinations.json` is the current expanded snapshot. `styles.css` controls the visual layout, including the chamfered Hall art panel and adaptive group width.
+

@@ -5,7 +5,7 @@ const combinations = group => group.blocks.reduce((partial, block) => {
   return partial.flatMap(first => options.map(second => [...first, ...second]));
 }, [[]]);
 const signature = entries => entries.map(([id,n]) => `${id}:${n}`).sort().join(',');
-function validate(sections, capacity) {
+function validate(sections, capacity, minTH) {
   const seen = new Set();
   const records = [];
   for (const section of sections) for (const group of section.groups) {
@@ -15,6 +15,7 @@ function validate(sections, capacity) {
       const units = new Set();
       for (const [id,n] of entries) {
         if (!TROOPS[id] || !Number.isInteger(n) || n < 1) throw Error(`Bad troop/count: ${id} ×${n}`);
+        if (TROOPS[id].minTH > minTH) throw Error(`Unavailable at TH${minTH}: ${id}`);
         if (units.has(id)) throw Error(`Repeated icon: ${id} in ${section.title} ${group.id}`);
         units.add(id); sum += TROOPS[id].space * n;
       }
@@ -58,10 +59,25 @@ function choice(block) {
   });
   return e;
 }
+// Pack sequential groups into complete rows without changing priority order.
+function packRows(groups) {
+  const packed=[]; let row=[],used=0;
+  const flush=()=>{ if(!row.length)return; row[row.length-1].span+=12-used; packed.push(...row); row=[];used=0; };
+  for(const g of groups){const span=Math.min(12,Math.max(3,g.span||12)); if(used+span>12)flush(); row.push({...g,span});used+=span;if(used===12)flush();}
+  flush();return packed;
+}
 function groupCard(group) {
   const c = el('div',`group ${group.span < 12 ? 'half' : 'full'} ${group.blocks.every(Array.isArray) ? 'no-choice' : ''}`);
   c.dataset.group = group.id;
   c.style.gridColumn = `span ${group.span || 12}`;
+  // Compute a conservative width budget for the icons and separators.
+  const iconCount=group.blocks.reduce((n,b)=>n+(Array.isArray(b)?b.length:b.alternatives.reduce((s,v)=>s+v.length,0)),0);
+  const slashCount=group.blocks.reduce((n,b)=>n+(Array.isArray(b)?0:b.alternatives.length-1),0);
+  const choiceCount=group.blocks.filter(b=>!Array.isArray(b)).length;
+  const optionCount=group.blocks.reduce((n,b)=>n+(Array.isArray(b)?0:b.alternatives.length),0);
+  const width=1054*(group.span||12)/12-9;
+  const budget=width-110-slashCount*33-choiceCount*18-optionCount*6-(group.blocks.length-1)*35;
+  c.style.setProperty('--tile',Math.min(70,Math.max(46,Math.floor(budget/Math.max(1,iconCount)-8)))+'px');
   const idx = el('div','group-index',group.id); c.append(idx);
   const row = el('div','group-content');
   group.blocks.forEach((block,i) => {
@@ -83,7 +99,7 @@ function fillLegend() {
 }
 let currentCapacity = 60;
 const poster = document.getElementById('poster');
-const allRecords = Object.fromEntries(Object.entries(GUIDES).map(([cap,guide])=>[cap,validate(guide.sections,Number(cap))]));
+const allRecords = Object.fromEntries(Object.entries(GUIDES).map(([cap,guide])=>[cap,validate(guide.sections,Number(cap),guide.minTH)]));
 window.ALL_VALIDATED_COMBINATIONS = allRecords;
 function fitPoster() {
   const shell=document.querySelector('.poster-shell');
@@ -99,8 +115,10 @@ function render(capacity=60) {
   document.getElementById('hall-label').textContent=guide.label;
   document.getElementById('capacity-label').textContent=`${capacity} HOUSING SPACE`;
   const art=document.getElementById('hero-art');
-  art.replaceChildren(); art.classList.toggle('dual',guide.halls.length>1); art.dataset.halls=capacity===55?'17–18':'19';
-  for(const id of guide.halls){const img=el('img');img.src=asset(id);img.alt=id.replaceAll('_',' ');art.append(img);}
+  art.replaceChildren(); art.classList.toggle('dual',guide.halls.length>1);
+  const halls=el('div','hero-halls');
+  for(const id of guide.halls){const img=el('img');img.src=asset(id);img.alt=id.replaceAll('_',' ');halls.append(img);}
+  art.append(halls,el('div','hero-range',guide.label.replace(/^TH/,'')));
   document.querySelector('.legend').replaceChildren();fillLegend();
   const parent=document.getElementById('sections');parent.replaceChildren();
   for (const data of guide.sections) {
@@ -110,7 +128,7 @@ function render(capacity=60) {
     h.append(el('h2','section-title',data.title), el('span','section-count',`${n} SETUPS`));
     s.append(h);
     const grid = el('div','groups');
-    for (const group of data.groups) grid.append(groupCard(group));
+    for (const group of packRows(data.groups)) grid.append(groupCard(group));
     s.append(grid); parent.append(s);
   }
   for(const b of document.querySelectorAll('[data-cap]')) b.setAttribute('aria-pressed',String(Number(b.dataset.cap)===currentCapacity));
@@ -141,12 +159,18 @@ async function savePNG(){
     const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();
     const canvas=document.createElement('canvas');canvas.width=width*scale;canvas.height=height*scale;const ctx=canvas.getContext('2d');ctx.scale(scale,scale);ctx.drawImage(img,0,0);
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG rendering failed');
-    const a=el('a');a.href=URL.createObjectURL(blob);a.download=`clan_castle_${selected===55?'th17-18':'th19'}.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    const a=el('a');a.href=URL.createObjectURL(blob);a.download=`clan_castle_${GUIDES[selected].label.toLowerCase().replaceAll('–','-')}_${selected}.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
     status.textContent='PNG exported.';
-  }catch(e){status.textContent='Export failed. Use the standalone HTML in Chrome/Edge or the bundled PNG. '+e.message;console.error(e);}
+  }catch(e){status.textContent='Export failed. Try Chrome or Edge. '+e.message;console.error(e);}
   finally{button.disabled=false;tabs.forEach(b=>b.disabled=false);}
 }
-for(const b of document.querySelectorAll('[data-cap]')) b.addEventListener('click',()=>render(Number(b.dataset.cap)));
+const switcher=document.getElementById('guide-switch');
+for (const cap of Object.keys(GUIDES).map(Number).sort((a,b)=>b-a)) {
+  const b=el('button',null,GUIDES[cap].label); b.type='button'; b.dataset.cap=cap;
+  b.setAttribute('aria-pressed','false'); b.append(el('span',null,cap+' slots'));
+  b.addEventListener('click',()=>{render(cap);const url=new URL(location.href);url.searchParams.set('slots',cap);try{history.replaceState(null,'',url);}catch{}});
+  switcher.append(b);
+}
 document.getElementById('export').addEventListener('click',savePNG);
 window.addEventListener('resize',fitPoster);
 try {const cap=Number(new URLSearchParams(location.search).get('slots'));render(GUIDES[cap]?cap:60);} catch(e){poster.prepend(el('div','error',e.message));throw e;}

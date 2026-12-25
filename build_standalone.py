@@ -15,6 +15,6 @@ def build():
     return html
 
 if __name__ == '__main__':
-    output = Path(sys.argv[1]) if len(sys.argv)>1 else root/'clan_castle_th19.html'
+    output = Path(sys.argv[1]) if len(sys.argv)>1 else root/'clan_castle_local.html'
     output.write_text(build(), encoding='utf-8')
     print(output)

@@ -100,3 +100,63 @@ body { padding: 18px 12px 28px; }
 #poster[data-capacity="55"] .test .group[data-group="04"] { --tile:63px; }
 @media (max-width:560px) { body{padding:10px 7px 20px;} .toolbar{gap:7px;} .toolbar button{font-size:12px;padding:8px 9px;} .toolbar button span{display:block;margin-left:0;margin-top:3px;} }
 @media print { body{padding:0;} .toolbar{display:none;} .poster-shell{width:1120px;overflow:visible;} #poster{zoom:1!important;} }
+
+
+/* Shared gallery navigation: never included in the exported poster. */
+.toolbar { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:start; }
+.switch { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; padding:5px; min-width:0; }
+.toolbar .switch button { text-align:center; white-space:nowrap; padding:9px 10px; }
+.toolbar .switch button span { display:block; margin:4px 0 0; font-size:11px; }
+.toolbar .actions { display:flex; align-items:stretch; align-self:stretch; }
+.toolbar .actions button { white-space:nowrap; min-width:110px; }
+#status { grid-column:1/-1; }
+@media(max-width:680px) {
+  .toolbar { grid-template-columns:minmax(0,1fr); }
+  .toolbar .actions button { width:100%; min-height:40px; }
+  .switch { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .toolbar .switch button { font-size:12px; padding:8px 3px; }
+  .toolbar .switch button span { font-size:10px; }
+}
+/* A wide, chamfered Hall panel, not a narrow rotated diamond.
+   Actual range text is a separate line; it never sits behind the artwork. */
+.hero { min-height:205px; }
+.hero::after { display:none; }
+.hero-art, .hero-art.dual {
+  position:absolute; right:32px; top:15px; bottom:15px; width:322px; height:auto;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:1px; padding:8px 18px 11px; isolation:isolate;
+  background:linear-gradient(135deg,#d9ba874f,#9da9c52a);
+  clip-path:polygon(24px 0,calc(100% - 24px) 0,100% 24px,100% calc(100% - 24px),calc(100% - 24px) 100%,24px 100%,0 calc(100% - 24px),0 24px);
+}
+.hero-art::before, .hero-art.dual::before {
+  content:''; position:absolute; inset:1px; z-index:-1;
+  background:linear-gradient(145deg,#302c3a,#212a38); 
+  clip-path:polygon(24px 0,calc(100% - 24px) 0,100% 24px,100% calc(100% - 24px),calc(100% - 24px) 100%,24px 100%,0 calc(100% - 24px),0 24px);
+  transform:none; box-shadow:none;
+}
+.hero-art::after { display:none; }
+.hero-halls { display:flex; flex:1 1 0; min-height:0; align-items:center; justify-content:center; gap:9px; }
+.hero-art .hero-halls img, .hero-art.dual .hero-halls img {
+  width:115px; height:111px; max-height:100%; object-fit:contain; transform:none;
+  filter:drop-shadow(0 8px 8px #08080b95);
+}
+.hero-art:not(.dual) .hero-halls img { width:132px; height:119px; }
+.hero-range { position:relative; flex:none; color:#f8e9cb; font-size:28px; line-height:1.04; font-weight:900;
+  font-variant-numeric:tabular-nums; letter-spacing:1px; white-space:nowrap; }
+.hero-range::before,.hero-range::after { content:''; display:inline-block; width:24px; height:1px; background:#d2af7860; vertical-align:middle; margin:0 10px; }
+.hero h1 { max-width:690px; }
+#poster[data-capacity="50"] .hero,#poster[data-capacity="45"] .hero { background:linear-gradient(110deg,#35263b 0%,#282a3e 55%,#202638 100%); }
+#poster[data-capacity="40"] .hero,#poster[data-capacity="35"] .hero { background:linear-gradient(110deg,#263144 0%,#252a3b 52%,#202638 100%); }
+#poster[data-capacity="30"] .hero,#poster[data-capacity="25"] .hero { background:linear-gradient(110deg,#263945 0%,#222f3c 52%,#202638 100%); }
+/* Every row fits its available width. The grouped alternative separator is
+   sized against the troop tile instead of assuming a fixed icon size. */
+.group { --tile:70px; --gap:8px; }
+.group .group-content { justify-content:center; }
+.group .slash { height:var(--tile); }
+.group .choices { flex:0 1 auto; }
+.group .choices .option { flex:0 0 auto; }
+.group .unit .qty { font-size:clamp(12px,calc(var(--tile)*.23),16px); }
+.group .unit { border-radius:8px; }
+#poster[data-capacity="55"] .main .group[data-group="05"],
+#poster[data-capacity="55"] .test .group[data-group="04"] { --tile:70px; --gap:8px; }
+@media print { .toolbar { display:none!important; } }

@@ -1,85 +1,2932 @@
-/* CoCArmy | Clan Castle defense, TH19
-   Edit only this file to adjust troop counts, add variants or move a row.
-   A block is either a list of troops or an object containing alternative lists.
-   Blocks are additive; exactly one alternative is selected from each choice.
-   All possible combinations are validated for 60 housing space and duplicate types.
-   The MAIN/TEST distinction is the agreed testing priority, not a win-rate ranking. */
-
+/* CoCArmy: curated defensive Clan Castle combinations, December 2026.
+ * MAIN = recommended candidates; TEST = unproven or situational.
+ * minTH is the minimum receiving Town Hall, not the troop's training unlock.
+ * Sources and assumptions: README.md. All variants are full and unique.
+ */
 const TROOPS = {
-  ice_golem:     { space: 15, name: 'Ice Golem' },
-  furnace:       { space: 18, name: 'Furnace' },
-  witch:         { space: 12, name: 'Witch' },
-  headhunter:    { space: 6,  name: 'Headhunter' },
-  balloon:       { space: 5,  name: 'Balloon' },
-  minion:        { space: 2,  name: 'Minion' },
-  goblin:        { space: 1,  name: 'Goblin' },
-  archer:        { space: 1,  name: 'Archer' },
-  rocket_balloon:{ space: 8,  name: 'Rocket Balloon' },
-  super_minion:  { space: 12, name: 'Super Minion' },
-  ice_hound:     { space: 40, name: 'Ice Hound' },
-  inferno_dragon:{ space: 15, name: 'Inferno Dragon' },
-  lava_hound:    { space: 30, name: 'Lava Hound' },
-  super_dragon:  { space: 40, name: 'Super Dragon' },
-  super_witch:   { space: 40, name: 'Super Witch' },
-  valkyrie:      { space: 8,  name: 'Valkyrie' },
-  baby_dragon:   { space: 10, name: 'Baby Dragon' }
+  "ice_golem": {
+    "space": 15,
+    "name": "Ice Golem",
+    "minTH": 8
+  },
+  "furnace": {
+    "space": 18,
+    "name": "Furnace",
+    "minTH": 8
+  },
+  "witch": {
+    "space": 12,
+    "name": "Witch",
+    "minTH": 8
+  },
+  "headhunter": {
+    "space": 6,
+    "name": "Headhunter",
+    "minTH": 8
+  },
+  "balloon": {
+    "space": 5,
+    "name": "Balloon",
+    "minTH": 8
+  },
+  "minion": {
+    "space": 2,
+    "name": "Minion",
+    "minTH": 8
+  },
+  "goblin": {
+    "space": 1,
+    "name": "Goblin",
+    "minTH": 8
+  },
+  "archer": {
+    "space": 1,
+    "name": "Archer",
+    "minTH": 8
+  },
+  "rocket_balloon": {
+    "space": 8,
+    "name": "Rocket Balloon",
+    "minTH": 10
+  },
+  "super_minion": {
+    "space": 12,
+    "name": "Super Minion",
+    "minTH": 10
+  },
+  "ice_hound": {
+    "space": 40,
+    "name": "Ice Hound",
+    "minTH": 12
+  },
+  "inferno_dragon": {
+    "space": 15,
+    "name": "Inferno Dragon",
+    "minTH": 10
+  },
+  "lava_hound": {
+    "space": 30,
+    "name": "Lava Hound",
+    "minTH": 8
+  },
+  "super_dragon": {
+    "space": 40,
+    "name": "Super Dragon",
+    "minTH": 12
+  },
+  "super_witch": {
+    "space": 40,
+    "name": "Super Witch",
+    "minTH": 12
+  },
+  "valkyrie": {
+    "space": 8,
+    "name": "Valkyrie",
+    "minTH": 8
+  },
+  "baby_dragon": {
+    "space": 10,
+    "name": "Baby Dragon",
+    "minTH": 8
+  },
+  "super_miner": {
+    "space": 24,
+    "name": "Super Miner",
+    "minTH": 11
+  },
+  "electro_titan": {
+    "space": 32,
+    "name": "Electro Titan",
+    "minTH": 10
+  },
+  "dragon": {
+    "space": 20,
+    "name": "Dragon",
+    "minTH": 8
+  },
+  "wizard": {
+    "space": 4,
+    "name": "Wizard",
+    "minTH": 8
+  }
 };
-// Aliases only for editing the combinations below.
-const I = 'ice_golem', F = 'furnace', W = 'witch', H = 'headhunter',
-      B = 'balloon', M = 'minion', G = 'goblin', A = 'archer', R = 'rocket_balloon',
-      S = 'super_minion', IH = 'ice_hound', D = 'inferno_dragon', L = 'lava_hound',
-      SD = 'super_dragon', SW = 'super_witch', V = 'valkyrie';
-const choose = (...alternatives) => ({ alternatives });
-// A 12-column grid: span=12 fills the row; smaller spans allow side-by-side groups.
-// A single occurrence of a troop icon represents the entire quantity.
-const SECTIONS_60 = [
-  { title: 'MAIN', className: 'main', groups: [
-    { id: '01', span: 12, blocks: [ [[I,2],[F,1]], choose([[W,1]], [[H,2]], [[B,2],[M,1]]) ] },
-    { id: '02', span: 7, blocks: [ [[F,1],[W,1]], choose([[H,5]], [[H,4],[G,6]]) ] },
-    { id: '03', span: 5, blocks: [ [[F,1],[R,3],[H,3]] ] },
-    { id: '04', span: 12, blocks: [ [[I,1],[F,1]], choose([[W,1],[H,2],[G,3]], [[W,1],[R,1],[A,7]], [[W,2],[A,3]]) ] },
-    { id: '05', span: 9, blocks: [ [[I,2]], choose([[H,5]], [[W,2],[A,6]], [[R,3],[H,1]]) ] },
-    { id: '06', span: 3, blocks: [ [[I,4]] ] },
-    { id: '07', span: 12, blocks: [ [[I,3]], choose([[W,1],[M,1],[A,1]], [[A,15]]) ] },
-  ]},
-  { title: 'TEST', className: 'test', groups: [
-    { id: '01', span: 9, blocks: [ [[IH,1]], choose([[D,1]], [[I,1]]), [[A,5]] ] },
-    { id: '02', span: 3, blocks: [ [[L,2]] ] },
-    { id: '03', span: 6, blocks: [ choose([[W,5]], [[W,4],[H,2]]) ] },
-    { id: '04', span: 6, blocks: [ [[I,2],[S,2],[A,6]] ] },
-    { id: '05', span: 5, blocks: [ [[I,1],[SD,1],[A,5]] ] },
-    { id: '06', span: 7, blocks: [ choose([[S,4],[H,1],[M,3]], [[S,5]]) ] },
-    { id: '07', span: 6, blocks: [ [[SW,1],[W,1],[V,1]] ] },
-    { id: '08', span: 6, blocks: [ [[F,3],[A,6]] ] },
-  ]}
-];
-
-// 55-space guide. Main includes all eight original setups, with the
-// requested Goblin substitution, plus source-backed alternatives.
-const BD = 'baby_dragon';
-const SECTIONS_55 = [
-  { title: 'MAIN', className: 'main', groups: [
-    { id:'01', span:12, blocks:[ [[I,2],[F,1]], choose([[H,1],[G,1]], [[A,7]], [[B,1],[M,1]]) ] },
-    { id:'02', span:12, blocks:[ [[I,1],[F,1]], choose([[R,2],[H,1]], [[H,3],[G,4]], [[R,2],[A,6]]) ] },
-    { id:'03', span:12, blocks:[ [[I,2]], choose([[H,4],[G,1]], [[W,2],[A,1]], [[R,3],[A,1]]) ] },
-    { id:'04', span:12, blocks:[ [[I,3]], choose([[B,2]], [[BD,1]], [[A,10]]) ] },
-    { id:'05', span:5, blocks:[ [[I,1],[W,1],[F,1],[R,1],[A,2]] ] },
-    { id:'06', span:4, blocks:[ [[I,1],[F,2],[A,4]] ] },
-    { id:'07', span:3, blocks:[ [[I,1],[SD,1]] ] },
-  ]},
-  { title:'TEST', className:'test', groups:[
-    { id:'01', span:7, blocks:[ [[IH,1]], choose([[D,1]], [[I,1]]) ] },
-    { id:'02', span:5, blocks:[ [[I,2],[A,25]] ] },
-    { id:'03', span:6, blocks:[ [[I,2],[S,2],[A,1]] ] },
-    { id:'04', span:6, blocks:[ [[I,2],[S,1],[H,1],[G,7]] ] },
-    { id:'05', span:12, blocks:[ [[F,1]], choose([[W,2],[H,2],[G,1]], [[W,3],[A,1]]) ] },
-    { id:'06', span:6, blocks:[ [[W,4],[H,1],[G,1]] ] },
-    { id:'07', span:6, blocks:[ [[S,4],[B,1],[M,1]] ] },
-    { id:'08', span:7, blocks:[ [[F,1],[H,6],[G,1]] ] },
-    { id:'09', span:5, blocks:[ [[A,55]] ] },
-  ]}
-];
 const GUIDES = {
-  55: { label:'TH17–18', halls:['town_hall_17','town_hall_18'], sections:SECTIONS_55 },
-  60: { label:'TH19', halls:['town_hall_19'], sections:SECTIONS_60 }
+  "25": {
+    "label": "TH8",
+    "minTH": 8,
+    "halls": [
+      "town_hall_8"
+    ],
+    "sections": [
+      {
+        "title": "MAIN",
+        "className": "main",
+        "groups": [
+          {
+            "id": "01",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "dragon",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "wizard",
+                      1
+                    ],
+                    [
+                      "archer",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "balloon",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "02",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "baby_dragon",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "wizard",
+                      1
+                    ],
+                    [
+                      "archer",
+                      11
+                    ]
+                  ],
+                  [
+                    [
+                      "witch",
+                      1
+                    ],
+                    [
+                      "archer",
+                      3
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "03",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "furnace",
+                  1
+                ],
+                [
+                  "archer",
+                  7
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "TEST",
+        "className": "test",
+        "groups": [
+          {
+            "id": "01",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "baby_dragon",
+                  1
+                ],
+                [
+                  "ice_golem",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "02",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "witch",
+                  1
+                ],
+                [
+                  "valkyrie",
+                  1
+                ],
+                [
+                  "balloon",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "03",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "archer",
+                  10
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "04",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "witch",
+                  2
+                ],
+                [
+                  "archer",
+                  1
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "30": {
+    "label": "TH9",
+    "minTH": 9,
+    "halls": [
+      "town_hall_9"
+    ],
+    "sections": [
+      {
+        "title": "MAIN",
+        "className": "main",
+        "groups": [
+          {
+            "id": "01",
+            "span": 8,
+            "blocks": [
+              {
+                "alternatives": [
+                  [
+                    [
+                      "witch",
+                      1
+                    ],
+                    [
+                      "archer",
+                      18
+                    ]
+                  ],
+                  [
+                    [
+                      "witch",
+                      2
+                    ],
+                    [
+                      "archer",
+                      6
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "02",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "baby_dragon",
+                  1
+                ],
+                [
+                  "witch",
+                  1
+                ],
+                [
+                  "valkyrie",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "03",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "witch",
+                  1
+                ],
+                [
+                  "furnace",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "04",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "archer",
+                  30
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "TEST",
+        "className": "test",
+        "groups": [
+          {
+            "id": "01",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "lava_hound",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "02",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  2
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "03",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "witch",
+                  2
+                ],
+                [
+                  "headhunter",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "04",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "headhunter",
+                  2
+                ],
+                [
+                  "goblin",
+                  3
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "05",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "dragon",
+                  1
+                ],
+                [
+                  "baby_dragon",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "06",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "furnace",
+                  1
+                ],
+                [
+                  "headhunter",
+                  1
+                ],
+                [
+                  "goblin",
+                  6
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "35": {
+    "label": "TH10–11",
+    "minTH": 10,
+    "halls": [
+      "town_hall_10",
+      "town_hall_11"
+    ],
+    "sections": [
+      {
+        "title": "MAIN",
+        "className": "main",
+        "groups": [
+          {
+            "id": "01",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "baby_dragon",
+                  1
+                ],
+                [
+                  "valkyrie",
+                  1
+                ],
+                [
+                  "witch",
+                  1
+                ],
+                [
+                  "archer",
+                  5
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "02",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "witch",
+                  2
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "archer",
+                      11
+                    ]
+                  ],
+                  [
+                    [
+                      "headhunter",
+                      1
+                    ],
+                    [
+                      "goblin",
+                      5
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "03",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "super_minion",
+                  1
+                ],
+                [
+                  "headhunter",
+                  2
+                ],
+                [
+                  "goblin",
+                  11
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "04",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "furnace",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "witch",
+                      1
+                    ],
+                    [
+                      "archer",
+                      5
+                    ]
+                  ],
+                  [
+                    [
+                      "rocket_balloon",
+                      2
+                    ],
+                    [
+                      "archer",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "05",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "lava_hound",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "archer",
+                      5
+                    ]
+                  ],
+                  [
+                    [
+                      "balloon",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "06",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "furnace",
+                  1
+                ],
+                [
+                  "minion",
+                  1
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "TEST",
+        "className": "test",
+        "groups": [
+          {
+            "id": "01",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  2
+                ],
+                [
+                  "archer",
+                  5
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "02",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "archer",
+                  5
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "ice_golem",
+                      1
+                    ],
+                    [
+                      "inferno_dragon",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "inferno_dragon",
+                      2
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "03",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "super_minion",
+                  2
+                ],
+                [
+                  "rocket_balloon",
+                  1
+                ],
+                [
+                  "archer",
+                  3
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "04",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "furnace",
+                  1
+                ],
+                [
+                  "baby_dragon",
+                  1
+                ],
+                [
+                  "archer",
+                  7
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "05",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "dragon",
+                  1
+                ],
+                [
+                  "ice_golem",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "06",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "electro_titan",
+                  1
+                ],
+                [
+                  "archer",
+                  3
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "40": {
+    "label": "TH12",
+    "minTH": 12,
+    "halls": [
+      "town_hall_12"
+    ],
+    "sections": [
+      {
+        "title": "MAIN",
+        "className": "main",
+        "groups": [
+          {
+            "id": "01",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "lava_hound",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "archer",
+                      10
+                    ]
+                  ],
+                  [
+                    [
+                      "baby_dragon",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "02",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "super_minion",
+                  2
+                ],
+                [
+                  "headhunter",
+                  2
+                ],
+                [
+                  "goblin",
+                  4
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "03",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "witch",
+                  2
+                ],
+                [
+                  "headhunter",
+                  2
+                ],
+                [
+                  "goblin",
+                  4
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "04",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "headhunter",
+                  3
+                ],
+                [
+                  "goblin",
+                  7
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "05",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "furnace",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "balloon",
+                      1
+                    ],
+                    [
+                      "minion",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "headhunter",
+                      1
+                    ],
+                    [
+                      "goblin",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "06",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "super_dragon",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "07",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "furnace",
+                  1
+                ],
+                [
+                  "witch",
+                  1
+                ],
+                [
+                  "headhunter",
+                  1
+                ],
+                [
+                  "goblin",
+                  4
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "TEST",
+        "className": "test",
+        "groups": [
+          {
+            "id": "01",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "ice_hound",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "02",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "witch",
+                  2
+                ],
+                [
+                  "archer",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "03",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  2
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "baby_dragon",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "headhunter",
+                      1
+                    ],
+                    [
+                      "goblin",
+                      4
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "04",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "inferno_dragon",
+                  1
+                ],
+                [
+                  "archer",
+                  10
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "05",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "super_minion",
+                  2
+                ],
+                [
+                  "rocket_balloon",
+                  1
+                ],
+                [
+                  "headhunter",
+                  1
+                ],
+                [
+                  "goblin",
+                  2
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "06",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "furnace",
+                  1
+                ],
+                [
+                  "headhunter",
+                  2
+                ],
+                [
+                  "goblin",
+                  10
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "07",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "super_miner",
+                  1
+                ],
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "archer",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "08",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "electro_titan",
+                  1
+                ],
+                [
+                  "minion",
+                  4
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "45": {
+    "label": "TH13–14",
+    "minTH": 13,
+    "halls": [
+      "town_hall_13",
+      "town_hall_14"
+    ],
+    "sections": [
+      {
+        "title": "MAIN",
+        "className": "main",
+        "groups": [
+          {
+            "id": "01",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "furnace",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "witch",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "headhunter",
+                      2
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "02",
+            "span": 12,
+            "blocks": [
+              [
+                [
+                  "super_minion",
+                  2
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "headhunter",
+                      3
+                    ],
+                    [
+                      "goblin",
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      "headhunter",
+                      2
+                    ],
+                    [
+                      "goblin",
+                      9
+                    ]
+                  ],
+                  [
+                    [
+                      "headhunter",
+                      1
+                    ],
+                    [
+                      "ice_golem",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "03",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "lava_hound",
+                  1
+                ],
+                [
+                  "headhunter",
+                  2
+                ],
+                [
+                  "goblin",
+                  3
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "04",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "witch",
+                  1
+                ],
+                [
+                  "headhunter",
+                  2
+                ],
+                [
+                  "goblin",
+                  6
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "05",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "furnace",
+                  2
+                ],
+                [
+                  "headhunter",
+                  1
+                ],
+                [
+                  "goblin",
+                  3
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "06",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  3
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "07",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "furnace",
+                  1
+                ],
+                [
+                  "witch",
+                  1
+                ],
+                [
+                  "headhunter",
+                  2
+                ],
+                [
+                  "goblin",
+                  3
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "TEST",
+        "className": "test",
+        "groups": [
+          {
+            "id": "01",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "inferno_dragon",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "ice_golem",
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      "lava_hound",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "02",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "super_dragon",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "archer",
+                      5
+                    ]
+                  ],
+                  [
+                    [
+                      "balloon",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "03",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  2
+                ],
+                [
+                  "archer",
+                  3
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "witch",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "super_minion",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "04",
+            "span": 8,
+            "blocks": [
+              {
+                "alternatives": [
+                  [
+                    [
+                      "super_minion",
+                      3
+                    ],
+                    [
+                      "headhunter",
+                      1
+                    ],
+                    [
+                      "goblin",
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      "super_minion",
+                      2
+                    ],
+                    [
+                      "rocket_balloon",
+                      2
+                    ],
+                    [
+                      "archer",
+                      5
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "05",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "lava_hound",
+                  1
+                ],
+                [
+                  "rocket_balloon",
+                  1
+                ],
+                [
+                  "headhunter",
+                  1
+                ],
+                [
+                  "goblin",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "06",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "super_miner",
+                  1
+                ],
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "headhunter",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "07",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "electro_titan",
+                  1
+                ],
+                [
+                  "witch",
+                  1
+                ],
+                [
+                  "archer",
+                  1
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "50": {
+    "label": "TH15–16",
+    "minTH": 15,
+    "halls": [
+      "town_hall_15",
+      "town_hall_16"
+    ],
+    "sections": [
+      {
+        "title": "MAIN",
+        "className": "main",
+        "groups": [
+          {
+            "id": "01",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  2
+                ],
+                [
+                  "furnace",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "archer",
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      "minion",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "02",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "furnace",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "headhunter",
+                      2
+                    ],
+                    [
+                      "goblin",
+                      5
+                    ]
+                  ],
+                  [
+                    [
+                      "rocket_balloon",
+                      2
+                    ],
+                    [
+                      "archer",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "03",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "furnace",
+                  2
+                ],
+                [
+                  "archer",
+                  14
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "04",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  3
+                ],
+                [
+                  "archer",
+                  5
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "05",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "furnace",
+                  1
+                ],
+                [
+                  "witch",
+                  1
+                ],
+                [
+                  "headhunter",
+                  2
+                ],
+                [
+                  "goblin",
+                  8
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "06",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  2
+                ],
+                [
+                  "headhunter",
+                  2
+                ],
+                [
+                  "rocket_balloon",
+                  1
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "TEST",
+        "className": "test",
+        "groups": [
+          {
+            "id": "01",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "baby_dragon",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "ice_hound",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "super_dragon",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "02",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "witch",
+                  4
+                ],
+                [
+                  "archer",
+                  2
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "03",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "witch",
+                  2
+                ],
+                [
+                  "furnace",
+                  1
+                ],
+                [
+                  "rocket_balloon",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "04",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "inferno_dragon",
+                      1
+                    ],
+                    [
+                      "witch",
+                      1
+                    ],
+                    [
+                      "rocket_balloon",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "inferno_dragon",
+                      2
+                    ],
+                    [
+                      "archer",
+                      5
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "05",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  2
+                ],
+                [
+                  "archer",
+                  20
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "06",
+            "span": 8,
+            "blocks": [
+              {
+                "alternatives": [
+                  [
+                    [
+                      "super_miner",
+                      1
+                    ],
+                    [
+                      "furnace",
+                      1
+                    ],
+                    [
+                      "rocket_balloon",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "super_miner",
+                      2
+                    ],
+                    [
+                      "archer",
+                      2
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "07",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "super_minion",
+                  4
+                ],
+                [
+                  "minion",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "08",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "furnace",
+                  1
+                ],
+                [
+                  "super_minion",
+                  2
+                ],
+                [
+                  "archer",
+                  8
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "09",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "lava_hound",
+                  1
+                ],
+                [
+                  "headhunter",
+                  2
+                ],
+                [
+                  "goblin",
+                  8
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "55": {
+    "label": "TH17–18",
+    "minTH": 17,
+    "halls": [
+      "town_hall_17",
+      "town_hall_18"
+    ],
+    "sections": [
+      {
+        "title": "MAIN",
+        "className": "main",
+        "groups": [
+          {
+            "id": "01",
+            "span": 12,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  2
+                ],
+                [
+                  "furnace",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "headhunter",
+                      1
+                    ],
+                    [
+                      "goblin",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "archer",
+                      7
+                    ]
+                  ],
+                  [
+                    [
+                      "balloon",
+                      1
+                    ],
+                    [
+                      "minion",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "02",
+            "span": 12,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "furnace",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "rocket_balloon",
+                      2
+                    ],
+                    [
+                      "headhunter",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "headhunter",
+                      3
+                    ],
+                    [
+                      "goblin",
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      "rocket_balloon",
+                      2
+                    ],
+                    [
+                      "archer",
+                      6
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "03",
+            "span": 12,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  2
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "headhunter",
+                      4
+                    ],
+                    [
+                      "goblin",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "witch",
+                      2
+                    ],
+                    [
+                      "archer",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "rocket_balloon",
+                      3
+                    ],
+                    [
+                      "archer",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "04",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  3
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "balloon",
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      "baby_dragon",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "archer",
+                      10
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "05",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "witch",
+                  1
+                ],
+                [
+                  "furnace",
+                  1
+                ],
+                [
+                  "rocket_balloon",
+                  1
+                ],
+                [
+                  "archer",
+                  2
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "06",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "furnace",
+                  2
+                ],
+                [
+                  "archer",
+                  4
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "07",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "super_dragon",
+                  1
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "TEST",
+        "className": "test",
+        "groups": [
+          {
+            "id": "01",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "ice_hound",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "inferno_dragon",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "ice_golem",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "02",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  2
+                ],
+                [
+                  "archer",
+                  25
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "03",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  2
+                ],
+                [
+                  "super_minion",
+                  2
+                ],
+                [
+                  "archer",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "04",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  2
+                ],
+                [
+                  "super_minion",
+                  1
+                ],
+                [
+                  "headhunter",
+                  1
+                ],
+                [
+                  "goblin",
+                  7
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "05",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "furnace",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "witch",
+                      2
+                    ],
+                    [
+                      "headhunter",
+                      2
+                    ],
+                    [
+                      "goblin",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "witch",
+                      3
+                    ],
+                    [
+                      "archer",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "06",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "witch",
+                  4
+                ],
+                [
+                  "headhunter",
+                  1
+                ],
+                [
+                  "goblin",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "07",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "super_minion",
+                  4
+                ],
+                [
+                  "balloon",
+                  1
+                ],
+                [
+                  "minion",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "08",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "furnace",
+                  1
+                ],
+                [
+                  "headhunter",
+                  6
+                ],
+                [
+                  "goblin",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "09",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "archer",
+                  55
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "10",
+            "span": 8,
+            "blocks": [
+              {
+                "alternatives": [
+                  [
+                    [
+                      "ice_golem",
+                      2
+                    ],
+                    [
+                      "super_miner",
+                      1
+                    ],
+                    [
+                      "archer",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "super_miner",
+                      2
+                    ],
+                    [
+                      "headhunter",
+                      1
+                    ],
+                    [
+                      "goblin",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "11",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "inferno_dragon",
+                  1
+                ],
+                [
+                  "witch",
+                  1
+                ],
+                [
+                  "headhunter",
+                  2
+                ],
+                [
+                  "goblin",
+                  1
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "60": {
+    "label": "TH19",
+    "minTH": 19,
+    "halls": [
+      "town_hall_19"
+    ],
+    "sections": [
+      {
+        "title": "MAIN",
+        "className": "main",
+        "groups": [
+          {
+            "id": "01",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  2
+                ],
+                [
+                  "furnace",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "witch",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "headhunter",
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      "balloon",
+                      2
+                    ],
+                    [
+                      "minion",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "02",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "furnace",
+                  1
+                ],
+                [
+                  "witch",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "headhunter",
+                      5
+                    ]
+                  ],
+                  [
+                    [
+                      "headhunter",
+                      4
+                    ],
+                    [
+                      "goblin",
+                      6
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "03",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "furnace",
+                  1
+                ],
+                [
+                  "rocket_balloon",
+                  3
+                ],
+                [
+                  "headhunter",
+                  3
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "04",
+            "span": 12,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "furnace",
+                  1
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "witch",
+                      1
+                    ],
+                    [
+                      "headhunter",
+                      2
+                    ],
+                    [
+                      "goblin",
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      "witch",
+                      1
+                    ],
+                    [
+                      "rocket_balloon",
+                      1
+                    ],
+                    [
+                      "archer",
+                      7
+                    ]
+                  ],
+                  [
+                    [
+                      "witch",
+                      2
+                    ],
+                    [
+                      "archer",
+                      3
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "05",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  2
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "headhunter",
+                      5
+                    ]
+                  ],
+                  [
+                    [
+                      "witch",
+                      2
+                    ],
+                    [
+                      "archer",
+                      6
+                    ]
+                  ],
+                  [
+                    [
+                      "rocket_balloon",
+                      3
+                    ],
+                    [
+                      "headhunter",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "06",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  4
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "07",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  3
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "witch",
+                      1
+                    ],
+                    [
+                      "minion",
+                      1
+                    ],
+                    [
+                      "archer",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "archer",
+                      15
+                    ]
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "TEST",
+        "className": "test",
+        "groups": [
+          {
+            "id": "01",
+            "span": 8,
+            "blocks": [
+              [
+                [
+                  "ice_hound",
+                  1
+                ],
+                [
+                  "archer",
+                  5
+                ]
+              ],
+              {
+                "alternatives": [
+                  [
+                    [
+                      "inferno_dragon",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "ice_golem",
+                      1
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "02",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "lava_hound",
+                  2
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "03",
+            "span": 6,
+            "blocks": [
+              {
+                "alternatives": [
+                  [
+                    [
+                      "witch",
+                      5
+                    ]
+                  ],
+                  [
+                    [
+                      "witch",
+                      4
+                    ],
+                    [
+                      "headhunter",
+                      2
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "04",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  2
+                ],
+                [
+                  "super_minion",
+                  2
+                ],
+                [
+                  "archer",
+                  6
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "05",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "super_dragon",
+                  1
+                ],
+                [
+                  "archer",
+                  5
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "06",
+            "span": 8,
+            "blocks": [
+              {
+                "alternatives": [
+                  [
+                    [
+                      "super_minion",
+                      4
+                    ],
+                    [
+                      "headhunter",
+                      1
+                    ],
+                    [
+                      "minion",
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      "super_minion",
+                      5
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "07",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "super_witch",
+                  1
+                ],
+                [
+                  "witch",
+                  1
+                ],
+                [
+                  "valkyrie",
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "08",
+            "span": 4,
+            "blocks": [
+              [
+                [
+                  "furnace",
+                  3
+                ],
+                [
+                  "archer",
+                  6
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "09",
+            "span": 8,
+            "blocks": [
+              {
+                "alternatives": [
+                  [
+                    [
+                      "ice_golem",
+                      2
+                    ],
+                    [
+                      "super_miner",
+                      1
+                    ],
+                    [
+                      "headhunter",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "super_miner",
+                      2
+                    ],
+                    [
+                      "headhunter",
+                      2
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "10",
+            "span": 6,
+            "blocks": [
+              [
+                [
+                  "ice_golem",
+                  1
+                ],
+                [
+                  "inferno_dragon",
+                  1
+                ],
+                [
+                  "witch",
+                  2
+                ],
+                [
+                  "headhunter",
+                  1
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
 };
