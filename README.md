@@ -17,14 +17,12 @@ Static HTML/CSS/JavaScript guide for TH8–19. Open `index.html` through a local
 
 153 unique variants across the eight guides. MAIN indicates recommended candidates based on contemporary guides and previous CoCArmy curation, not an independently measured win-rate ranking. TEST is situational or experimental. The high-TH guides retain the previously agreed 52 variants and add six experiments. The lower-TH guides combine fresh published recommendations, previously discussed candidates and clearly experimental adaptations. Fillers with Headhunters use Goblins instead of Archers. Electro Dragon and Meteor Golem are excluded; Electro Titan is low-TH TEST only.
 
-## Rules and sources
+## Guide rules
 
 - The capacity and troop availability are validated for the *lowest* TH in each group and the max-level Clan Castle at that TH. Ordinary troops can be donated above their training unlock (sometimes at level 1); Super Troops are subject to the receiver's base troop level cap. This is not a per-account check of an unupgraded Castle.
 - Supercell donation rules (including wars): https://supercell.com/en/games/clashofclans/blog/news/clan-castle-troop-donation-changes-2/
-- Super Troop minimum receiving TH and housing space: https://clash-of-clans.1337wiki.com/super-troops/
-- Current source recommendations: https://www.allclash.com/best-clan-war-defending-troops/ ; https://coc.tools/cc-defense ; https://cocwarbase.com/best-defensive-clan-castle-troops/ ; https://blueprintcoc.com/blogs/clash-of-clans-faqs/best-clan-castle-combo-every-town-hall ; https://www.clash.ninja/guides/what-defending-clan-castle-troops-should-you-use
-- A defense result depends on the base, troop levels, attack and game mode. No comparative in-game testing by CoCArmy is claimed here.
-- Icons: WinslayS/CoCImage WebP assets, sourced from a community archive of Clash of Clans art. Game art © Supercell; unofficial fan content. See asset_sources.json.
+- A defense result depends on the base, troop levels, attack and game mode. The recommendations are not presented as independently verified in-game test results.
+- Icons are provided by [CoCImage](https://github.com/WinslayS/CoCImage). Clash of Clans game artwork © Supercell. This is unofficial fan content and is not endorsed by Supercell. See the [Supercell Fan Content Policy](https://supercell.com/en/fan-content-policy/). Asset provenance is recorded in `asset_sources.json`.
 
 ## Editing
 
