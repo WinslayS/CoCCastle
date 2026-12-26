@@ -18,12 +18,25 @@ with sync_playwright() as p:
     count=page.evaluate('Object.values(window.ALL_VALIDATED_COMBINATIONS).flat().length')
     assert count==153, count
     heights={}
+    # Layout/color assertions must observe the end state of the actual CSS
+    # transitions. Keep animations enabled, and avoid hovering a toolbar button.
+    page.mouse.move(0,0)
     for width in [1920,1440,1280,1024,820,768,701,700,440,390,360,320]:
         page.set_viewport_size({'width':width,'height':900})
         for cap in caps:
             page.evaluate('(cap)=>window.renderGuide(cap)',cap)
             page.evaluate('Promise.all([...document.querySelectorAll("#poster img")].map(img=>img.decode()))')
             page.wait_for_function('[...document.querySelectorAll("#poster img")].every(i=>i.dataset.previewState==="ready")')
+            page.evaluate("""async ()=>{
+                const toolbar=document.querySelector('.toolbar');
+                // Flush styles after aria-pressed changes; then wait for the
+                // real transitions rather than sleeping for a fixed duration.
+                for(const button of toolbar.querySelectorAll('button')){
+                    const s=getComputedStyle(button);
+                    void s.backgroundColor; void s.color; void s.borderTopColor;
+                }
+                await Promise.allSettled(toolbar.getAnimations({subtree:true}).map(a=>a.finished));
+            }""")
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), (width,cap,'page overflow')
             bad=page.evaluate("""[...document.querySelectorAll('#poster .group-content,#poster .choices,#poster .cluster,#poster .hero-meta')].filter(e=>e.scrollWidth>e.clientWidth+4).map(e=>[e.className,e.closest('.group')?.dataset.group,e.scrollWidth,e.clientWidth])""")
             assert not bad,(width,cap,bad)
@@ -43,16 +56,26 @@ with sync_playwright() as p:
                 gaps.buttonFont=parseFloat(getComputedStyle(document.querySelector('#guide-switch button')).fontSize);
                 if(desktop){
                     const style=s=>getComputedStyle(document.querySelector(s));
-                    const group=style('.group'), inactive=style('#guide-switch button[aria-pressed=false]');
+                    const group=style('.group');
+                    const inactive=[...document.querySelectorAll('#guide-switch button[aria-pressed=false]')].map(e=>getComputedStyle(e));
                     const active=style('#guide-switch button[aria-pressed=true]');
-                    gaps.unified=style('.toolbar').backgroundColor===style('#poster').backgroundColor
-                        &&style('.viewer-layout').backgroundColor==='rgba(0, 0, 0, 0)'
-                        &&inactive.backgroundColor===group.backgroundColor
-                        &&inactive.borderTopColor===group.borderTopColor
-                        &&Math.abs(parseFloat(inactive.borderRadius)-parseFloat(group.borderRadius))<=1
-                        &&active.color===style('.section.main .section-title').color
-                        &&style('.toolbar-title').color===active.color
-                        &&style('#export').color===active.color;
+                    gaps.styleChecks={
+                        sharedSurface:style('.toolbar').backgroundColor===style('#poster').backgroundColor,
+                        transparentLayout:style('.viewer-layout').backgroundColor==='rgba(0, 0, 0, 0)',
+                        inactiveSurface:inactive.length===7&&inactive.every(s=>s.backgroundColor===group.backgroundColor),
+                        inactiveBorder:inactive.every(s=>s.borderTopColor===group.borderTopColor),
+                        inactiveRadius:inactive.every(s=>Math.abs(parseFloat(s.borderRadius)-parseFloat(group.borderRadius))<=1),
+                        activeColor:active.color===style('.section.main .section-title').color,
+                        headingColor:style('.toolbar-title').color===active.color,
+                        exportColor:style('#export').color===active.color
+                    };
+                    gaps.unified=Object.values(gaps.styleChecks).every(Boolean);
+                    if(!gaps.unified)gaps.styleValues={
+                        inactive:inactive.map(s=>[s.backgroundColor,s.borderTopColor,s.borderRadius]),
+                        group:[group.backgroundColor,group.borderTopColor,group.borderRadius],
+                        activeColor:active.color,
+                        expectedColor:style('.section.main .section-title').color
+                    };
                 }
                 const cs=s=>getComputedStyle(document.querySelector(s));
                 const poster=r('#poster'), shell=r('.poster-shell');
@@ -125,7 +148,10 @@ with sync_playwright() as p:
         assert dims[0]==2240,dims
         heights[width]=dims[1]
     assert heights[1440]==heights[820]==heights[390],heights
+    # Confirm the live button transition still exists, then test reduced motion.
+    assert page.locator('#guide-switch button').first.evaluate("e=>getComputedStyle(e).transitionProperty.includes('background-color')")
     page.emulate_media(reduced_motion='reduce')
+    assert page.locator('#guide-switch button').first.evaluate('e=>getComputedStyle(e).transitionProperty')=='none'
     assert page.locator('.unit img').first.evaluate('e=>getComputedStyle(e).transitionProperty')=='none'
     assert not errors,errors
     browser.close()
