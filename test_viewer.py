@@ -61,7 +61,7 @@ with sync_playwright() as p:
                     const active=style('#guide-switch button[aria-pressed=true]');
                     gaps.styleChecks={
                         sharedSurface:style('.toolbar').backgroundColor===style('#poster').backgroundColor,
-                        transparentLayout:style('.viewer-layout').backgroundColor==='rgba(0, 0, 0, 0)',
+                        sharedLayout:style('.viewer-layout').backgroundColor===style('#poster').backgroundColor,
                         inactiveSurface:inactive.length===7&&inactive.every(s=>s.backgroundColor===group.backgroundColor),
                         inactiveBorder:inactive.every(s=>s.borderTopColor===group.borderTopColor),
                         inactiveRadius:inactive.every(s=>Math.abs(parseFloat(s.borderRadius)-parseFloat(group.borderRadius))<=1),
@@ -82,15 +82,26 @@ with sync_playwright() as p:
                 const frame=cs('#poster'), outer=cs('.viewer-layout'), shellStyle=cs('.poster-shell');
                 const border=(s,color)=>['Top','Right','Bottom','Left'].every(side=>s['border'+side+'Width']==='1px'&&s['border'+side+'Style']==='solid'&&s['border'+side+'Color']===color);
                 const noBorder=s=>['Top','Right','Bottom','Left'].every(side=>parseFloat(s['border'+side+'Width'])===0);
-                gaps.frame=outer.boxShadow==='none'&&noBorder(outer)&&noBorder(shellStyle)&&shellStyle.boxShadow==='none'
-                    &&border(frame,cs('.group').borderTopColor)
-                    &&Math.abs(poster.left-shell.left)<1&&Math.abs(poster.right-shell.right)<1
-                    &&Math.abs(hero.left-poster.left-1)<1&&Math.abs(poster.right-hero.right-1)<1
+                const close=(a,b)=>Math.abs(a-b)<1.1;
+                const line=cs('.group').borderTopColor;
+                gaps.frame=outer.boxShadow==='none'&&shellStyle.boxShadow==='none'
                     &&cs('.hero').borderBottomWidth==='3px'&&cs('.hero').borderBottomStyle==='solid';
                 if(desktop){
-                    const menu=cs('.toolbar');
-                    gaps.frame=gaps.frame&&border(menu,frame.borderTopColor)&&menu.borderRadius===frame.borderRadius
-                        &&menu.boxShadow==='none'&&outer.backgroundColor==='rgba(0, 0, 0, 0)';
+                    const menu=cs('.toolbar'), layout=r('.viewer-layout');
+                    gaps.frame=gaps.frame&&border(outer,line)&&noBorder(menu)&&noBorder(frame)
+                        &&outer.borderRadius==='9px'&&outer.overflowX==='clip'
+                        &&menu.borderRadius==='0px'&&frame.borderRadius==='0px'
+                        &&menu.boxShadow==='none'&&outer.backgroundColor===frame.backgroundColor
+                        &&shellStyle.borderLeftWidth==='1px'&&shellStyle.borderLeftStyle==='solid'&&shellStyle.borderLeftColor===line
+                        &&['Top','Right','Bottom'].every(side=>parseFloat(shellStyle['border'+side+'Width'])===0)
+                        &&close(toolbar.left,layout.left+1)&&close(toolbar.right,shell.left)
+                        &&close(shell.top,layout.top+1)&&close(shell.bottom,layout.bottom-1)
+                        &&close(shell.right,layout.right-1)&&close(poster.left,shell.left+1)&&close(poster.right,shell.right)
+                        &&close(hero.left,poster.left)&&close(hero.right,poster.right);
+                }else{
+                    gaps.frame=gaps.frame&&noBorder(outer)&&noBorder(shellStyle)&&border(frame,line)
+                        &&close(poster.left,shell.left)&&close(poster.right,shell.right)
+                        &&close(hero.left,poster.left+1)&&close(hero.right,poster.right-1);
                 }
                 const items=[...document.querySelectorAll('.legend-item')].map(e=>e.getBoundingClientRect());
                 const mid=e=>e.top+e.height/2;
@@ -103,7 +114,7 @@ with sync_playwright() as p:
                 gaps.tabRows=new Set(tabs.map(e=>Math.round(e.top))).size;
                 return gaps;
             })()""")
-            assert spacing['toolbar']>=12 and spacing['legend']>=15 and spacing['main']>=18,(width,cap,spacing)
+            assert (abs(spacing['toolbar']-1)<1.1 if width>=701 else spacing['toolbar']>=12) and spacing['legend']>=15 and spacing['main']>=18,(width,cap,spacing)
             assert spacing['rows'] and spacing['tabsFit'] and spacing['tabRows']==(8 if width>=701 else 2),(width,cap,spacing)
             assert spacing['aligned'],(width,cap,'sidebar and guide must align at top',spacing)
             assert spacing['frame'],(width,cap,'single continuous frame and hero divider',spacing)
