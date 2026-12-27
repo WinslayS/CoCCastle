@@ -70,35 +70,24 @@ function cluster(items) {
 function choice(block) {
   const e = el('div','choices');
   block.alternatives.forEach((items,i) => {
-    if (i) e.append(el('div','slash'));
-    const o = el('div','option'); o.append(cluster(items)); e.append(o);
+    const o = el('div','option');
+    if(i){const slash=el('span','slash','/');slash.setAttribute('aria-label','or');o.append(slash);}
+    o.append(cluster(items)); e.append(o);
   });
   return e;
 }
-// Pack sequential groups into complete rows without changing priority order.
-function packRows(groups) {
-  const packed=[]; let row=[],used=0;
-  const flush=()=>{ if(!row.length)return; row[row.length-1].span+=12-used; packed.push(...row); row=[];used=0; };
-  for(const g of groups){const span=Math.min(12,Math.max(3,g.span||12)); if(used+span>12)flush(); row.push({...g,span});used+=span;if(used===12)flush();}
-  flush();return packed;
-}
+// One ordered list row per group; keep each separator with the following block.
 function groupCard(group) {
-  const c = el('div',`group ${group.span < 12 ? 'half' : 'full'} ${group.blocks.every(Array.isArray) ? 'no-choice' : ''}`);
-  c.dataset.group = group.id;
-  c.style.gridColumn = `span ${group.span || 12}`;
-  // Compute a conservative width budget for the icons and separators.
-  const iconCount=group.blocks.reduce((n,b)=>n+(Array.isArray(b)?b.length:b.alternatives.reduce((s,v)=>s+v.length,0)),0);
-  const slashCount=group.blocks.reduce((n,b)=>n+(Array.isArray(b)?0:b.alternatives.length-1),0);
-  const choiceCount=group.blocks.filter(b=>!Array.isArray(b)).length;
-  const optionCount=group.blocks.reduce((n,b)=>n+(Array.isArray(b)?0:b.alternatives.length),0);
-  const width=1054*(group.span||12)/12-9;
-  const budget=width-110-slashCount*33-choiceCount*18-optionCount*6-(group.blocks.length-1)*35;
-  c.style.setProperty('--tile',Math.min(70,Math.max(46,Math.floor(budget/Math.max(1,iconCount)-8)))+'px');
-  const idx = el('div','group-index',group.id); c.append(idx);
-  const row = el('div','group-content');
-  group.blocks.forEach((block,i) => {
-    if (i) row.append(el('span','join','+'));
-    row.append(Array.isArray(block) ? cluster(block) : choice(block));
+  const c=el('div','group');
+  c.dataset.group=group.id;
+  c.setAttribute('role','listitem');
+  const idx=el('div','group-index',group.id); c.append(idx);
+  const row=el('div','group-content');
+  group.blocks.forEach((block,i)=>{
+    const part=el('div','block-part');
+    if(i)part.append(el('span','join','+'));
+    part.append(Array.isArray(block)?cluster(block):choice(block));
+    row.append(part);
   });
   c.append(row); return c;
 }
@@ -156,7 +145,8 @@ function render(capacity=60) {
     h.append(el('h2','section-title',data.title), el('span','section-count',`${n} SETUPS`));
     s.append(h);
     const grid = el('div','groups');
-    for (const group of packRows(data.groups)) grid.append(groupCard(group));
+    grid.setAttribute('role','list');
+    for (const group of data.groups) grid.append(groupCard(group));
     s.append(grid); parent.append(s);
   }
   for(const b of document.querySelectorAll('[data-cap]')) b.setAttribute('aria-pressed',String(Number(b.dataset.cap)===currentCapacity));

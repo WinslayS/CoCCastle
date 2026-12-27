@@ -48,7 +48,7 @@ with sync_playwright() as p:
                 const r=s=>document.querySelector(s).getBoundingClientRect();
                 const toolbar=r('.toolbar'), hero=r('.hero');
                 const desktop=innerWidth>=701;
-                const gaps={toolbar:desktop?hero.left-toolbar.right:hero.top-toolbar.bottom,legend:r('.legend').top-hero.bottom,main:r('.section.main').top-r('.legend').bottom};
+                const gaps={toolbar:desktop?hero.left-toolbar.right:hero.top-toolbar.bottom,legend:r('.guide-notes').top-r('.section.test').bottom,main:r('.section.main').top-hero.bottom};
                 gaps.aligned=!desktop||Math.abs(hero.top-toolbar.top)<=2;
                 gaps.sidebarWidth=toolbar.width;
                 gaps.posterWidth=r('#poster').width;
@@ -56,7 +56,7 @@ with sync_playwright() as p:
                 gaps.buttonFont=parseFloat(getComputedStyle(document.querySelector('#guide-switch button')).fontSize);
                 if(desktop){
                     const style=s=>getComputedStyle(document.querySelector(s));
-                    const group=style('.group');
+                    const group=style('.groups');
                     const inactive=[...document.querySelectorAll('#guide-switch button[aria-pressed=false]')].map(e=>getComputedStyle(e));
                     const active=style('#guide-switch button[aria-pressed=true]');
                     gaps.styleChecks={
@@ -83,7 +83,7 @@ with sync_playwright() as p:
                 const border=(s,color)=>['Top','Right','Bottom','Left'].every(side=>s['border'+side+'Width']==='1px'&&s['border'+side+'Style']==='solid'&&s['border'+side+'Color']===color);
                 const noBorder=s=>['Top','Right','Bottom','Left'].every(side=>parseFloat(s['border'+side+'Width'])===0);
                 const close=(a,b)=>Math.abs(a-b)<1.1;
-                const line=cs('.group').borderTopColor;
+                const line=cs('.groups').borderTopColor;
                 gaps.frame=outer.boxShadow==='none'&&shellStyle.boxShadow==='none'
                     &&cs('.hero').borderBottomWidth==='3px'&&cs('.hero').borderBottomStyle==='solid';
                 if(desktop){
@@ -103,6 +103,21 @@ with sync_playwright() as p:
                         &&close(poster.left,shell.left)&&close(poster.right,shell.right)
                         &&close(hero.left,poster.left+1)&&close(hero.right,poster.right-1);
                 }
+                gaps.listLayout=[...document.querySelectorAll('.groups')].every(list=>{
+                    const rows=[...list.children], box=list.getBoundingClientRect();
+                    const first=rows[0].querySelector('.group-content').getBoundingClientRect();
+                    return getComputedStyle(list).display==='flex'&&rows.every((row,i)=>{
+                        const rect=row.getBoundingClientRect(),content=row.querySelector('.group-content').getBoundingClientRect();
+                        const part=row.querySelector('.block-part').getBoundingClientRect();
+                        return close(rect.left,box.left+1)&&close(rect.right,box.right-1)
+                            &&close(content.left,first.left)&&close(part.left,content.left)
+                            &&(i===0||close(rect.top,rows[i-1].getBoundingClientRect().bottom))
+                            &&!row.style.gridColumn;
+                    });
+                });
+                gaps.uniformTiles=new Set([...document.querySelectorAll('.group .unit')].map(e=>e.getBoundingClientRect().width.toFixed(2))).size===1;
+                gaps.notesLast=document.querySelector('.content').lastElementChild.matches('.guide-notes')
+                    &&r('.guide-notes').top>=r('.section.test').bottom;
                 const items=[...document.querySelectorAll('.legend-item')].map(e=>e.getBoundingClientRect());
                 const mid=e=>e.top+e.height/2;
                 gaps.rows=items.slice(1).every((e,i)=>Math.abs(mid(e)-mid(items[i]))<=2&&e.left>=items[i].right+5);
@@ -115,6 +130,7 @@ with sync_playwright() as p:
                 return gaps;
             })()""")
             assert (abs(spacing['toolbar']-1)<1.1 if width>=701 else spacing['toolbar']>=12) and spacing['legend']>=15 and spacing['main']>=18,(width,cap,spacing)
+            assert spacing['listLayout'] and spacing['uniformTiles'] and spacing['notesLast'],(width,cap,'Consistent guide list and notes order',spacing)
             assert spacing['rows'] and spacing['tabsFit'] and spacing['tabRows']==(8 if width>=701 else 2),(width,cap,spacing)
             assert spacing['aligned'],(width,cap,'sidebar and guide must align at top',spacing)
             assert spacing['frame'],(width,cap,'single continuous frame and hero divider',spacing)
@@ -143,7 +159,11 @@ with sync_playwright() as p:
         clone.setAttribute('data-export','');
         document.body.append(clone);
         const s=getComputedStyle(clone);
-        const ok=s.borderTopWidth==='1px'&&s.borderTopColor==='rgb(37, 43, 53)'&&s.borderRadius==='0px'&&clone.offsetWidth===1120;
+        const groups=[...clone.querySelectorAll('.groups')];
+        const ok=s.borderTopWidth==='1px'&&s.borderTopColor==='rgb(37, 43, 53)'&&s.borderRadius==='0px'&&clone.offsetWidth===1120
+            &&groups.every(list=>getComputedStyle(list).display==='flex'&&getComputedStyle(list).flexDirection==='column'
+              &&[...list.children].every(row=>Math.abs(row.getBoundingClientRect().width-list.clientWidth)<1))
+            &&clone.querySelector('.content').lastElementChild.matches('.guide-notes');
         clone.remove();return ok;
     })()"""), 'Canonical PNG frame must remain unchanged'
     for width in [1440,820,390]:
