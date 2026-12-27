@@ -350,18 +350,35 @@ html { scroll-padding-top:calc(var(--toolbar-height) + 10px); }
   .poster-shell { container-type:normal; }
 }
 
-/* Shared list composition for the website, offline viewer and PNG.
-   Every combination occupies exactly one row. Only its contents may wrap. */
+/* Shared content-aware modular rows (web, offline and PNG).
+   Change the sizes and gutters here; allowed splits are in layout.js. */
 #poster .groups {
-  display:flex; flex-direction:column; gap:0;
-  background:var(--surface); border:1px solid var(--line); border-radius:9px;
+  position:relative;
+  --card-gutter:9px;
+  display:flex; flex-direction:column; gap:var(--card-gutter);
+  min-width:0;
+}
+#poster .group-row {
+  display:grid; grid-template-columns:minmax(0,1fr);
+  gap:var(--card-gutter); align-items:stretch; min-width:0;
 }
 #poster .group {
   --tile:60px; --gap:8px;
   display:flex; align-items:center; gap:15px; min-width:0;
   min-height:88px; padding:11px 16px 13px 12px;
+  background:var(--surface); border:1px solid var(--line); border-radius:9px;
 }
-#poster .group + .group { border-top:1px solid var(--line); }
+/* Intrinsic width probe: a synchronous layout read, not a second render. */
+#poster .groups[data-measuring] .group {
+  position:absolute; visibility:hidden; pointer-events:none;
+  width:max-content; max-width:none; min-width:0;
+}
+#poster .groups[data-measuring] .group-content {
+  flex:none; width:max-content; max-width:none; flex-wrap:nowrap;
+}
+#poster .groups[data-measuring] :is(.block-part,.cluster,.choices,.option) {
+  flex:none; width:max-content; max-width:none; flex-wrap:nowrap;
+}
 #poster .group-index {
   flex:0 0 36px; align-self:stretch;
   display:flex; align-items:center; justify-content:center;
@@ -408,6 +425,7 @@ html { scroll-padding-top:calc(var(--toolbar-height) + 10px); }
   #poster:not([data-export]) .group { --tile:clamp(46px,6.4cqw,60px); }
 }
 @container poster-view (max-width:684px) {
+  #poster:not([data-export]) .groups { --card-gutter:8px; }
   #poster:not([data-export]) .group {
     --tile:clamp(42px,10.5cqw,54px); --gap:7px;
     gap:10px; min-height:70px; padding:10px 8px 12px;

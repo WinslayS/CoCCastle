@@ -15,7 +15,7 @@ with sync_playwright() as p:
     options={'headless':True,'args':['--no-sandbox']}
     if os.getenv('CHROMIUM_EXECUTABLE'): options['executable_path']=os.environ['CHROMIUM_EXECUTABLE']
     browser=p.chromium.launch(**options)
-    page=browser.new_page(viewport={'width':1200,'height':1800},device_scale_factor=scale)
+    page=browser.new_page(viewport={'width':1440,'height':1800},accept_downloads=True)
     page.set_content(build(),wait_until='load')
     page.wait_for_function('window.POSTER_READY === true')
     for cap in (caps if choice=='all' else [55,60] if choice=='both' else [int(choice)]):
@@ -26,7 +26,10 @@ with sync_playwright() as p:
         if bad: raise RuntimeError(f'Overflow: {bad}')
         records=page.evaluate('window.VALIDATED_COMBINATIONS')
         output=root/f'clan_castle_{cap}_slots.png'
-        page.locator('#poster').screenshot(path=str(output),animations='disabled')
+        with page.expect_download(timeout=60000) as download:
+            ok=page.evaluate('(scale)=>window.saveGuidePNG(scale)',scale)
+            if not ok: raise RuntimeError(page.locator('#status').inner_text())
+        download.value.save_as(output)
         print(f'{cap} slots: {len(records)} validated combinations → {output.name}')
     (root/'validated_combinations.json').write_text(json.dumps(page.evaluate('window.ALL_VALIDATED_COMBINATIONS'),indent=2)+'\n')
     browser.close()

@@ -76,7 +76,7 @@ function choice(block) {
   });
   return e;
 }
-// One ordered list row per group; keep each separator with the following block.
+// A modular card; keep each separator with the following block.
 function groupCard(group) {
   const c=el('div','group');
   c.dataset.group=group.id;
@@ -121,6 +121,7 @@ function fitPoster() {
   poster.style.removeProperty('zoom');
   const toolbar=document.querySelector('.toolbar');
   if(toolbar)document.documentElement.style.setProperty('--toolbar-height',Math.ceil(toolbar.getBoundingClientRect().height)+'px');
+  window.GuideLayout.apply(poster);
 }
 function render(capacity=60) {
   if (!GUIDES[capacity]) throw Error('Unknown capacity');
@@ -155,7 +156,8 @@ function render(capacity=60) {
 window.renderGuide=render;
 // Use a fully self-contained SVG (including raster assets and stylesheet), then
 // rasterize it in the browser. The poster only is exported at 2x resolution.
-async function savePNG(){
+async function savePNG(scale=2){
+  if(!Number.isFinite(scale)||scale<=0||scale>4)throw Error('Invalid PNG scale');
   const button=document.getElementById('export'); const status=document.getElementById('status');
   button.disabled=true; const selected=currentCapacity; const tabs=[...document.querySelectorAll('[data-cap]')]; tabs.forEach(b=>b.disabled=true); status.hidden=false; status.textContent='Exporting…';
   try {
@@ -171,8 +173,9 @@ async function savePNG(){
     // Measure the canonical desktop clone, not the reflowed mobile page.
     const measure=document.createElement('div');measure.style.cssText='position:fixed;left:-20000px;top:0;width:1120px;visibility:hidden;pointer-events:none;';
     measure.append(clone);document.body.append(measure);
+    window.GuideLayout.apply(clone,true);
     const height=clone.offsetHeight;measure.remove();
-    const width=1120,scale=2;
+    const width=1120;
     const wrapper=document.createElementNS('http://www.w3.org/1999/xhtml','div');wrapper.style.width=width+'px';wrapper.style.height=height+'px';
     // :root variables need to be on the XHTML wrapper within the SVG.
     const style=document.createElement('style');style.textContent=css.replace(':root','div.export-root')+'\n#poster{margin:0!important;zoom:1!important;}';wrapper.className='export-root';wrapper.append(style,clone);
@@ -183,7 +186,8 @@ async function savePNG(){
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG rendering failed');
     const a=el('a');a.href=URL.createObjectURL(blob);a.download=`clan_castle_${GUIDES[selected].label.toLowerCase().replaceAll('–','-')}_${selected}.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
     status.textContent='PNG exported.';
-  }catch(e){status.textContent='Export failed. Try Chrome or Edge. '+e.message;console.error(e);}
+    return true;
+  }catch(e){status.textContent='Export failed. Try Chrome or Edge. '+e.message;console.error(e);return false;}
   finally{button.disabled=false;tabs.forEach(b=>b.disabled=false);}
 }
 const switcher=document.getElementById('guide-switch');
@@ -193,7 +197,14 @@ for (const cap of Object.keys(GUIDES).map(Number).sort((a,b)=>b-a)) {
   b.addEventListener('click',()=>{if(Number(b.dataset.cap)===currentCapacity)return;render(cap);window.scrollTo({top:0,behavior:'instant'});const url=new URL(location.href);url.searchParams.set('slots',cap);try{history.replaceState(null,'',url);}catch{}});
   switcher.append(b);
 }
-document.getElementById('export').addEventListener('click',savePNG);
+window.saveGuidePNG=savePNG;
+document.getElementById('export').addEventListener('click',()=>savePNG());
 window.addEventListener('resize',fitPoster);
-if('ResizeObserver' in window)new ResizeObserver(fitPoster).observe(document.querySelector('.toolbar'));
+if('ResizeObserver' in window){
+  const observer=new ResizeObserver(fitPoster);
+  observer.observe(document.querySelector('.toolbar'));
+  observer.observe(document.querySelector('.poster-shell'));
+}
+// Font metrics can change the width of separators and row numbers.
+document.fonts.ready.then(()=>window.GuideLayout.apply(poster,true));
 try {const cap=Number(new URLSearchParams(location.search).get('slots'));render(GUIDES[cap]?cap:60);} catch(e){poster.prepend(el('div','error',e.message));throw e;}
