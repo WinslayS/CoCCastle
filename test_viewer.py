@@ -151,17 +151,22 @@ with sync_playwright() as p:
                     const outer=getComputedStyle(card), idx=card.querySelector('.group-index');
                     const compact=idx.getBoundingClientRect().width<30;
                     const number=getComputedStyle(idx);
-                    const expected=card.closest('.test')?'rgb(119, 155, 171)':'rgb(180, 147, 92)';
+                    const expected=card.closest('.test')?'rgb(164, 201, 216)':'rgb(239, 197, 121)';
+                    const reference=getComputedStyle(document.querySelector('.block-part > .cluster'));
+                    const operatorColor='rgb(174, 184, 197)';
                     const blocks=[...card.querySelectorAll('.block-part')];
                     return border(outer,line)&&number.fontSize===(compact?'15px':'18px')
-                        &&Number(number.fontWeight)>=800
+                        &&Number(number.fontWeight)>=800&&number.color===expected
+                        &&[...card.querySelectorAll('.join,.slash')].every(e=>getComputedStyle(e).color===operatorColor)
                         &&close(idx.getBoundingClientRect().width,compact?26:36)
                         &&blocks.every(part=>{
                             const children=[...part.children].filter(e=>e.matches('.cluster,.choices'));
                             if(children.length!==1)return false;
                             const block=children[0], s=getComputedStyle(block);
                             const isChoice=block.matches('.choices');
-                            return border(s,isChoice?expected:line)&&s.borderRadius===outer.borderRadius
+                            return border(s,line)&&s.borderRadius===outer.borderRadius
+                                &&s.backgroundColor===reference.backgroundColor
+                                &&s.padding===reference.padding
                                 &&(!isChoice||[...block.querySelectorAll('.option > .cluster')].every(e=>noBorder(getComputedStyle(e))));
                         });
                 });

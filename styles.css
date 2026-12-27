@@ -5,7 +5,8 @@
   --surface: #1e242d;
   --line: #39414a;
   --outline-gold: #b4935c;
-  --outline-blue: #779bab;
+  --block-surface: #10141b38;
+  --operator: #aeb8c5;
   --card-radius: 9px;
   --text: #f0eee9;
   --subtle: #b4bcc7;
@@ -52,8 +53,8 @@ body { padding: 0; }
 .legend .how { display: flex; align-items: center; gap: 13px; }
 .legend .how-item { display: inline-flex; align-items: center; gap: 6px; color: #aab6c5; font-size: 14px; }
 .legend .symbol { font-size: 25px; line-height: 22px; font-weight: 560; color: #e4d4ba; }
-.section { --accent: var(--gold); --accent-bg: #f0c77b12; --accent-line: var(--outline-gold); }
-.section.test { --accent: var(--blue); --accent-bg: #9ac6db11; --accent-line: var(--outline-blue); margin-top: 25px; }
+.section { --accent: var(--gold); }
+.section.test { --accent: var(--blue); margin-top: 25px; }
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
 .section-title { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 31px; line-height: 1; font-weight: 850; letter-spacing: .8px; color: var(--accent); }
 .section-count { color: #a2adbb; font-weight: 630; font-size: 13px; letter-spacing: 1.3px; text-transform: uppercase; }
@@ -400,22 +401,20 @@ html { scroll-padding-top:calc(var(--toolbar-height) + 10px); }
   display:flex; align-items:center; justify-content:flex-start;
   flex:0 1 auto; flex-wrap:wrap; min-width:0; max-width:100%; gap:10px var(--gap);
 }
-#poster .join { color:#aeb8c5; font-weight:500; font-size:25px; line-height:1; flex:none; }
-/* One neutral frame for each required block, one accent frame around
-   mutually exclusive choices. Never frame the individual alternatives twice.
-   Shared padding keeps the two types at the same visual height. */
+#poster .join { color:var(--operator); font-weight:500; font-size:25px; line-height:1; flex:none; }
+/* One shared neutral frame and surface for every semantic troop block.
+   Operators, rather than colored outlines, distinguish required groups
+   and mutually exclusive choices. Section colors are for headings/numbers. */
 #poster .block-part > .cluster,
 #poster .choices {
   border:1px solid var(--line);
   border-radius:var(--card-radius);
   padding:4px 6px 7px;
-  background:#10141b38;
+  background:var(--block-surface);
 }
 #poster .choices {
   display:flex; flex:0 1 auto; flex-wrap:wrap; align-items:center;
   justify-content:flex-start; min-width:0; max-width:100%; gap:10px 8px;
-  border-color:var(--accent-line);
-  background:var(--accent-bg);
 }
 #poster .choices .option {
   display:flex; flex:0 1 auto; align-items:center; justify-content:flex-start;
@@ -423,7 +422,7 @@ html { scroll-padding-top:calc(var(--toolbar-height) + 10px); }
 }
 #poster .slash {
   display:flex; align-items:center; justify-content:center;
-  flex:none; color:var(--accent-line); font-size:32px; font-weight:450; line-height:1;
+  flex:none; color:var(--operator); font-size:32px; font-weight:450; line-height:1;
 }
 #poster .group .unit { border-radius:8px; }
 #poster .group .qty {
