@@ -180,7 +180,22 @@ with sync_playwright() as p:
                 const items=[...document.querySelectorAll('.legend-item')].map(e=>e.getBoundingClientRect());
                 const mid=e=>e.top+e.height/2;
                 gaps.rows=items.slice(1).every((e,i)=>Math.abs(mid(e)-mid(items[i]))<=2&&e.left>=items[i].right+5);
-                gaps.legendFits=document.querySelector('.legend').scrollWidth<=document.querySelector('.legend').clientWidth+2;
+                const legend=document.querySelector('.legend');
+                const legendStyle=getComputedStyle(legend);
+                const labels=[...legend.querySelectorAll('.legend-label,.how-item')];
+                const signs=[...legend.querySelectorAll('.legend-sign,.symbol')];
+                const tiles=[...legend.querySelectorAll('.unit')];
+                const center=mid(tiles[0].getBoundingClientRect());
+                const height=tiles[0].getBoundingClientRect().height;
+                gaps.legendStyle=border(legendStyle,line)
+                    &&legendStyle.backgroundColor===cs('.group').backgroundColor
+                    &&[...labels,...signs,...tiles,...legend.querySelectorAll('.how-item > span:last-child')].every(e=>close(mid(e.getBoundingClientRect()),center))
+                    &&items.every(e=>close(e.height,height))
+                    &&labels.every(e=>getComputedStyle(e).color===cs('.notes-title').color)
+                    &&signs.every(e=>getComputedStyle(e).color==='rgb(174, 184, 197)'&&getComputedStyle(e).fontSize===getComputedStyle(signs[0]).fontSize)
+                    &&[...legend.querySelectorAll('.qty')].every(e=>getComputedStyle(e).bottom==='0px'&&getComputedStyle(e).right==='0px')
+                    &&[...legend.querySelectorAll('.legend-item + .legend-item')].every(e=>getComputedStyle(e).borderLeftColor===line);
+                gaps.legendFits=legend.scrollWidth<=legend.clientWidth+2;
                 gaps.legendHeight=r('.legend').height;
                 const tabs=[...document.querySelectorAll('#guide-switch button')].map(e=>e.getBoundingClientRect());
                 const tabBox=r('#guide-switch');
@@ -191,6 +206,7 @@ with sync_playwright() as p:
             assert (abs(spacing['toolbar']-1)<1.1 if width>=701 else spacing['toolbar']>=12) and spacing['legend']>=15 and spacing['main']>=18,(width,cap,spacing)
             assert spacing['semanticFrames'],(width,cap,'Semantic block outlines and compact numbers',spacing)
             assert spacing['modularLayout'] and spacing['uniformTiles'] and spacing['notesLast'],(width,cap,'Consistent modular rows and notes order',spacing)
+            assert spacing['legendStyle'],(width,cap,'Guide notes palette and vertical alignment',spacing)
             assert spacing['rows'] and spacing['tabsFit'] and spacing['tabRows']==(8 if width>=701 else 2),(width,cap,spacing)
             assert spacing['aligned'],(width,cap,'sidebar and guide must align at top',spacing)
             assert spacing['frame'],(width,cap,'single continuous frame and hero divider',spacing)
