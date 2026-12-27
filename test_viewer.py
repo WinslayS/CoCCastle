@@ -195,6 +195,15 @@ with sync_playwright() as p:
                     &&signs.every(e=>getComputedStyle(e).color==='rgb(174, 184, 197)'&&getComputedStyle(e).fontSize===getComputedStyle(signs[0]).fontSize)
                     &&[...legend.querySelectorAll('.qty')].every(e=>getComputedStyle(e).bottom==='0px'&&getComputedStyle(e).right==='0px')
                     &&[...legend.querySelectorAll('.legend-item + .legend-item')].every(e=>getComputedStyle(e).borderLeftColor===line);
+                gaps.legendOperators=signs.length===4&&signs.every(e=>{
+                    const svg=e.querySelector('svg'), path=svg?.querySelector('path');
+                    if(!path)return false;
+                    const b=path.getBBox(), m=path.getScreenCTM();
+                    const point=new DOMPoint(b.x+b.width/2,b.y+b.height/2).matrixTransform(m);
+                    return close(point.y,center)&&close(point.x,e.getBoundingClientRect().left+e.getBoundingClientRect().width/2)
+                        &&close(e.getBoundingClientRect().width,signs[0].getBoundingClientRect().width)
+                        &&path.getAttribute('stroke-width')==='1.7';
+                });
                 const typography=['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','textTransform','color'];
                 const labelStyle=getComputedStyle(legend.querySelector('.legend-label'));
                 gaps.legendTypography=[...legend.querySelectorAll('.legend-label,.how-item > span:last-child')].every(e=>{
@@ -214,6 +223,7 @@ with sync_playwright() as p:
             assert spacing['modularLayout'] and spacing['uniformTiles'] and spacing['notesLast'],(width,cap,'Consistent modular rows and notes order',spacing)
             assert spacing['legendStyle'],(width,cap,'Guide notes palette and vertical alignment',spacing)
             assert spacing['legendTypography'],(width,cap,'Guide notes labels must share typography',spacing)
+            assert spacing['legendOperators'],(width,cap,'Visible operator strokes must align with the legend centerline',spacing)
             assert spacing['rows'] and spacing['tabsFit'] and spacing['tabRows']==(8 if width>=701 else 2),(width,cap,spacing)
             assert spacing['aligned'],(width,cap,'sidebar and guide must align at top',spacing)
             assert spacing['frame'],(width,cap,'single continuous frame and hero divider',spacing)

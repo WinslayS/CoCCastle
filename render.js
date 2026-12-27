@@ -99,18 +99,36 @@ function legendText(cls,full,short){
   node.append(long,compact);
   return node;
 }
+// Center the actual drawn operator, not the font's glyph/baseline box.
+function legendOperator(symbol, cls) {
+  const node=el('span',cls);
+  node.setAttribute('role','img');
+  node.setAttribute('aria-label',{'=':'equals','+':'plus','/':'or'}[symbol]);
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 12 16');
+  svg.setAttribute('aria-hidden','true');
+  svg.setAttribute('focusable','false');
+  const path=document.createElementNS(ns,'path');
+  path.setAttribute('d',{'=':'M2 6H10 M2 10H10','+':'M2 8H10 M6 4V12','/':'M3 13L9 3'}[symbol]);
+  path.setAttribute('fill','none');
+  path.setAttribute('stroke','currentColor');
+  path.setAttribute('stroke-width','1.7');
+  path.setAttribute('stroke-linecap','round');
+  svg.append(path);node.append(svg);return node;
+}
 function fillLegend() {
   const root = document.querySelector('.legend');
   const filler = el('div','legend-item');
   filler.title='Filler swaps: 2 Archers = 2 Goblins = 1 Minion';
-  filler.append(legendText('legend-label','FILLER SWAPS','Swap'),unit('archer',2),el('span','legend-sign','='),unit('goblin',2),el('span','legend-sign','='),unit('minion',1));
+  filler.append(legendText('legend-label','FILLER SWAPS','Swap'),unit('archer',2),legendOperator('=','legend-sign'),unit('goblin',2),legendOperator('=','legend-sign'),unit('minion',1));
   const pref = el('div','legend-item');
   pref.title='With Headhunters, prefer Goblins';
   pref.append(legendText('legend-label','WITH','With'),unit('headhunter',1,false),legendText('legend-label preference','PREFER','Prefer'),unit('goblin',1,false));
   const how = el('div','legend-item how');
   how.title='+ combine; / choose one';
-  const combine=el('span','how-item');combine.append(el('span','symbol','+'),legendText(null,'combine','add'));
-  const select=el('span','how-item');select.append(el('span','symbol','/'),legendText(null,'choose one','or'));
+  const combine=el('span','how-item');combine.append(legendOperator('+','symbol'),legendText(null,'combine','add'));
+  const select=el('span','how-item');select.append(legendOperator('/','symbol'),legendText(null,'choose one','or'));
   how.append(combine,select); root.append(filler,pref,how);
 }
 let currentCapacity = 60;

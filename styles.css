@@ -50,7 +50,8 @@ body { padding: 0; }
 .legend .unit { width: var(--legend-tile); height: var(--legend-tile); border-radius: 6px; }
 .legend .unit img { padding: 1px; }
 .legend .qty { font-size: 12px; height: 17px; min-width: 22px; bottom: 0; right: 0; border-radius: 4px; }
-.legend-sign, .legend .symbol { display: inline-flex; flex: none; align-items: center; justify-content: center; font-size: 21px; line-height: 1; font-weight: 500; color: var(--operator); }
+.legend-sign, .legend .symbol { display: inline-flex; flex: none; align-items: center; justify-content: center; width:.62em; height:.83em; font-size:21px; line-height:1; color:var(--operator); }
+.legend-sign svg, .legend .symbol svg { display:block; width:100%; height:100%; flex:none; overflow:visible; }
 .legend .preference { font-weight: 720; }
 .legend .how { display: flex; align-items: center; gap: 13px; }
 .legend .how-item { display: inline-flex; align-items: center; gap: 6px; color: var(--subtle); font-size: 13px; line-height: 1.2; }
