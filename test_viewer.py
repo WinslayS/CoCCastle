@@ -147,6 +147,24 @@ with sync_playwright() as p:
                     })&&ids.every((id,i)=>i===0||id>ids[i-1])
                         &&(box.width>=window.GuideLayout.config.minPairWidth||rows.every(row=>row.children.length===1));
                 });
+                gaps.semanticFrames=[...document.querySelectorAll('.group')].every(card=>{
+                    const outer=getComputedStyle(card), idx=card.querySelector('.group-index');
+                    const compact=idx.getBoundingClientRect().width<30;
+                    const number=getComputedStyle(idx);
+                    const expected=card.closest('.test')?'rgb(119, 155, 171)':'rgb(180, 147, 92)';
+                    const blocks=[...card.querySelectorAll('.block-part')];
+                    return border(outer,line)&&number.fontSize===(compact?'15px':'18px')
+                        &&Number(number.fontWeight)>=800
+                        &&close(idx.getBoundingClientRect().width,compact?26:36)
+                        &&blocks.every(part=>{
+                            const children=[...part.children].filter(e=>e.matches('.cluster,.choices'));
+                            if(children.length!==1)return false;
+                            const block=children[0], s=getComputedStyle(block);
+                            const isChoice=block.matches('.choices');
+                            return border(s,isChoice?expected:line)&&s.borderRadius===outer.borderRadius
+                                &&(!isChoice||[...block.querySelectorAll('.option > .cluster')].every(e=>noBorder(getComputedStyle(e))));
+                        });
+                });
                 gaps.uniformTiles=new Set([...document.querySelectorAll('.group .unit')].map(e=>e.getBoundingClientRect().width.toFixed(2))).size===1;
                 gaps.notesLast=document.querySelector('.content').lastElementChild.matches('.guide-notes')
                     &&r('.guide-notes').top>=r('.section.test').bottom;
@@ -162,6 +180,7 @@ with sync_playwright() as p:
                 return gaps;
             })()""")
             assert (abs(spacing['toolbar']-1)<1.1 if width>=701 else spacing['toolbar']>=12) and spacing['legend']>=15 and spacing['main']>=18,(width,cap,spacing)
+            assert spacing['semanticFrames'],(width,cap,'Semantic block outlines and compact numbers',spacing)
             assert spacing['modularLayout'] and spacing['uniformTiles'] and spacing['notesLast'],(width,cap,'Consistent modular rows and notes order',spacing)
             assert spacing['rows'] and spacing['tabsFit'] and spacing['tabRows']==(8 if width>=701 else 2),(width,cap,spacing)
             assert spacing['aligned'],(width,cap,'sidebar and guide must align at top',spacing)
@@ -193,7 +212,7 @@ with sync_playwright() as p:
         window.GuideLayout.apply(clone,true);
         const s=getComputedStyle(clone);
         const groups=[...clone.querySelectorAll('.groups')];
-        const ok=s.borderTopWidth==='1px'&&s.borderTopColor==='rgb(37, 43, 53)'&&s.borderRadius==='0px'&&clone.offsetWidth===1120
+        const ok=s.borderTopWidth==='1px'&&s.borderTopColor==='rgb(57, 65, 74)'&&s.borderRadius==='0px'&&clone.offsetWidth===1120
             &&groups.every(list=>[...list.children].every(row=>row.matches('.group-row')&&row.children.length<=2
               &&Math.abs(row.getBoundingClientRect().width-list.clientWidth)<1))
             &&groups.some(list=>[...list.children].some(row=>row.children.length===2))
