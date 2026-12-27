@@ -70,9 +70,9 @@
     "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/super_witch_icon-64.webp"
   },
   "town_hall_19.webp": {
-    "path": "web/town_halls/town_hall_19-128.webp",
-    "git_blob_sha": "662055513d250a36f172f77934f2251c407708dd",
-    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/town_halls/town_hall_19-128.webp"
+    "path": "web/town_halls/town_hall_19-256.webp",
+    "git_blob_sha": "936a864b9b22b9773bf82a018ee4fc932a46eaa9",
+    "url": "https://github.com/WinslayS/CoCImage/blob/4b3440f9c15095513ff336d888b29f37e92493e1/web/town_halls/town_hall_19-256.webp"
   },
   "valkyrie.webp": {
     "path": "web/troops/valkyrie_icon-64.webp",
@@ -90,59 +90,59 @@
     "url": "https://github.com/WinslayS/CoCImage/blob/main/web/troops/baby_dragon_icon-64.webp"
   },
   "town_hall_17.webp": {
-    "path": "web/town_halls/town_hall_17-64.webp",
-    "git_blob_sha": "1cdf34ff837b887e9aefb97ee11f3bcaa60265ee",
-    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/town_halls/town_hall_17-64.webp"
+    "path": "web/town_halls/town_hall_17-256.webp",
+    "git_blob_sha": "f827d38013e733a6c79a9c158a8516847743c9b7",
+    "url": "https://github.com/WinslayS/CoCImage/blob/4b3440f9c15095513ff336d888b29f37e92493e1/web/town_halls/town_hall_17-256.webp"
   },
   "town_hall_18.webp": {
-    "path": "web/town_halls/town_hall_18-64.webp",
-    "git_blob_sha": "18cd951464b0d458114f01e4b82acfd5be5b1e76",
-    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/town_halls/town_hall_18-64.webp"
+    "path": "web/town_halls/town_hall_18-256.webp",
+    "git_blob_sha": "fefae3be966c79a34685e0c64112b0b2260e36bd",
+    "url": "https://github.com/WinslayS/CoCImage/blob/4b3440f9c15095513ff336d888b29f37e92493e1/web/town_halls/town_hall_18-256.webp"
   },
   "town_hall_8.webp": {
-    "path": "web/town_halls/town_hall_8-128.webp",
-    "git_blob_sha": "eab57e690a919286263f7302eb5b4fe609a7cc84",
-    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/town_halls/town_hall_8-128.webp"
+    "path": "web/town_halls/town_hall_8-256.webp",
+    "git_blob_sha": "769440f5651378e4d688bccc2cf85845396241a8",
+    "url": "https://github.com/WinslayS/CoCImage/blob/4b3440f9c15095513ff336d888b29f37e92493e1/web/town_halls/town_hall_8-256.webp"
   },
   "town_hall_9.webp": {
-    "path": "web/town_halls/town_hall_9-128.webp",
-    "git_blob_sha": "334fbde4249d72dd0b37a8c84c8b2ba56fad070a",
-    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/town_halls/town_hall_9-128.webp"
+    "path": "web/town_halls/town_hall_9-256.webp",
+    "git_blob_sha": "d79e04f27c1c471a35a19fc67ad1dabacd071e84",
+    "url": "https://github.com/WinslayS/CoCImage/blob/4b3440f9c15095513ff336d888b29f37e92493e1/web/town_halls/town_hall_9-256.webp"
   },
   "town_hall_10.webp": {
-    "path": "web/town_halls/town_hall_10-128.webp",
-    "git_blob_sha": "d4ffa5d8e60c86587b41efb1c807db6eda4bb775",
-    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/town_halls/town_hall_10-128.webp"
+    "path": "web/town_halls/town_hall_10-256.webp",
+    "git_blob_sha": "aec4802483e0faf8fd5c7d7d10f09e4f47c8e8bf",
+    "url": "https://github.com/WinslayS/CoCImage/blob/4b3440f9c15095513ff336d888b29f37e92493e1/web/town_halls/town_hall_10-256.webp"
   },
   "town_hall_11.webp": {
-    "path": "web/town_halls/town_hall_11-128.webp",
-    "git_blob_sha": "d10c857efbc9ccc7dcef9ce44ce271dff812bab7",
-    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/town_halls/town_hall_11-128.webp"
+    "path": "web/town_halls/town_hall_11-256.webp",
+    "git_blob_sha": "81e7b783c0c41224f61d65096d1344b400f9bb1c",
+    "url": "https://github.com/WinslayS/CoCImage/blob/4b3440f9c15095513ff336d888b29f37e92493e1/web/town_halls/town_hall_11-256.webp"
   },
   "town_hall_12.webp": {
-    "path": "web/town_halls/town_hall_12-128.webp",
-    "git_blob_sha": "a513de6a1346b42715fe14a2cde38ab0ce6b0cfc",
-    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/town_halls/town_hall_12-128.webp"
+    "path": "web/town_halls/town_hall_12-256.webp",
+    "git_blob_sha": "32b06b55b2dc8079d586ed6576985f655f1181a3",
+    "url": "https://github.com/WinslayS/CoCImage/blob/4b3440f9c15095513ff336d888b29f37e92493e1/web/town_halls/town_hall_12-256.webp"
   },
   "town_hall_13.webp": {
-    "path": "web/town_halls/town_hall_13-128.webp",
-    "git_blob_sha": "ce5386b93cb7bc8e8e1cacdf7ce45aa4555a3b56",
-    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/town_halls/town_hall_13-128.webp"
+    "path": "web/town_halls/town_hall_13-256.webp",
+    "git_blob_sha": "c34629b087cd193569e1a62cce5a46387b3ec9b0",
+    "url": "https://github.com/WinslayS/CoCImage/blob/4b3440f9c15095513ff336d888b29f37e92493e1/web/town_halls/town_hall_13-256.webp"
   },
   "town_hall_14.webp": {
-    "path": "web/town_halls/town_hall_14-128.webp",
-    "git_blob_sha": "d6f99ac3e550d0bba167ba38dcf64646047a518d",
-    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/town_halls/town_hall_14-128.webp"
+    "path": "web/town_halls/town_hall_14-256.webp",
+    "git_blob_sha": "313457c99cc375fd5ca404e219d83952b8a04fb6",
+    "url": "https://github.com/WinslayS/CoCImage/blob/4b3440f9c15095513ff336d888b29f37e92493e1/web/town_halls/town_hall_14-256.webp"
   },
   "town_hall_15.webp": {
-    "path": "web/town_halls/town_hall_15-128.webp",
-    "git_blob_sha": "e6b04ace82ed4179289a687670657ee56aa7b09d",
-    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/town_halls/town_hall_15-128.webp"
+    "path": "web/town_halls/town_hall_15-256.webp",
+    "git_blob_sha": "f09da41c951e8bef4776f057636bdf768fb1fbad",
+    "url": "https://github.com/WinslayS/CoCImage/blob/4b3440f9c15095513ff336d888b29f37e92493e1/web/town_halls/town_hall_15-256.webp"
   },
   "town_hall_16.webp": {
-    "path": "web/town_halls/town_hall_16-128.webp",
-    "git_blob_sha": "894fee0622c7f52cafd180f4875a458aa3131dd8",
-    "url": "https://github.com/WinslayS/CoCImage/blob/main/web/town_halls/town_hall_16-128.webp"
+    "path": "web/town_halls/town_hall_16-256.webp",
+    "git_blob_sha": "5c1bf9e88c4509d9a02e560f594e892e605cb7f4",
+    "url": "https://github.com/WinslayS/CoCImage/blob/4b3440f9c15095513ff336d888b29f37e92493e1/web/town_halls/town_hall_16-256.webp"
   },
   "dragon.webp": {
     "path": "web/troops/dragon_icon-64.webp",
