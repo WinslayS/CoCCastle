@@ -195,6 +195,12 @@ with sync_playwright() as p:
                     &&signs.every(e=>getComputedStyle(e).color==='rgb(174, 184, 197)'&&getComputedStyle(e).fontSize===getComputedStyle(signs[0]).fontSize)
                     &&[...legend.querySelectorAll('.qty')].every(e=>getComputedStyle(e).bottom==='0px'&&getComputedStyle(e).right==='0px')
                     &&[...legend.querySelectorAll('.legend-item + .legend-item')].every(e=>getComputedStyle(e).borderLeftColor===line);
+                const typography=['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','textTransform','color'];
+                const labelStyle=getComputedStyle(legend.querySelector('.legend-label'));
+                gaps.legendTypography=[...legend.querySelectorAll('.legend-label,.how-item > span:last-child')].every(e=>{
+                    const s=getComputedStyle(e);
+                    return typography.every(property=>s[property]===labelStyle[property]);
+                });
                 gaps.legendFits=legend.scrollWidth<=legend.clientWidth+2;
                 gaps.legendHeight=r('.legend').height;
                 const tabs=[...document.querySelectorAll('#guide-switch button')].map(e=>e.getBoundingClientRect());
@@ -207,6 +213,7 @@ with sync_playwright() as p:
             assert spacing['semanticFrames'],(width,cap,'Semantic block outlines and compact numbers',spacing)
             assert spacing['modularLayout'] and spacing['uniformTiles'] and spacing['notesLast'],(width,cap,'Consistent modular rows and notes order',spacing)
             assert spacing['legendStyle'],(width,cap,'Guide notes palette and vertical alignment',spacing)
+            assert spacing['legendTypography'],(width,cap,'Guide notes labels must share typography',spacing)
             assert spacing['rows'] and spacing['tabsFit'] and spacing['tabRows']==(8 if width>=701 else 2),(width,cap,spacing)
             assert spacing['aligned'],(width,cap,'sidebar and guide must align at top',spacing)
             assert spacing['frame'],(width,cap,'single continuous frame and hero divider',spacing)

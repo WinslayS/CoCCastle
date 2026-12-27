@@ -46,7 +46,7 @@ body { padding: 0; }
 .legend { --legend-tile: 37px; min-height: 65px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 15px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-radius); margin: 0; }
 .legend-item { display: flex; flex: none; align-items: center; justify-content: center; min-height: var(--legend-tile); gap: 9px; white-space: nowrap; }
 .legend-item + .legend-item { border-left: 1px solid var(--line); padding-left: 20px; }
-.legend-label { display: inline-flex; align-items: center; color: var(--subtle); font-size: 13px; line-height: 1.2; font-weight: 720; letter-spacing: .8px; text-transform: uppercase; }
+.legend-label, .legend .how-item > span:last-child { display: inline-flex; align-items: center; color: var(--subtle); font-family: inherit; font-size: 13px; line-height: 1.2; font-weight: 720; letter-spacing: .8px; text-transform: uppercase; }
 .legend .unit { width: var(--legend-tile); height: var(--legend-tile); border-radius: 6px; }
 .legend .unit img { padding: 1px; }
 .legend .qty { font-size: 12px; height: 17px; min-width: 22px; bottom: 0; right: 0; border-radius: 4px; }
@@ -54,7 +54,6 @@ body { padding: 0; }
 .legend .preference { font-weight: 720; }
 .legend .how { display: flex; align-items: center; gap: 13px; }
 .legend .how-item { display: inline-flex; align-items: center; gap: 6px; color: var(--subtle); font-size: 13px; line-height: 1.2; }
-.legend .how-item > span:last-child { display: inline-flex; align-items: center; }
 .section { --accent: var(--gold); --variation-line: var(--outline-gold); --variation-bg: #f0c77b0b; }
 .section.test { --accent: var(--blue); --variation-line: var(--outline-blue); --variation-bg: #9ac6db0b; margin-top: 25px; }
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
@@ -221,7 +220,7 @@ html { scroll-padding-top:calc(var(--toolbar-height) + 10px); }
   #poster:not([data-export]) .legend-item + .legend-item { padding-left:10px; }
   #poster:not([data-export]) .legend-long { display:none; }
   #poster:not([data-export]) .legend-short { display:inline; }
-  #poster:not([data-export]) .legend-label { font-size:11px; letter-spacing:0; text-transform:none; }
+  #poster:not([data-export]) .legend-label,#poster:not([data-export]) .legend .how-item > span:last-child { font-size:11px; letter-spacing:0; text-transform:none; }
   #poster:not([data-export]) .legend .unit { border-radius:5px; }
   #poster:not([data-export]) .legend .qty { font-size:9px; min-width:17px; height:13px; padding:0 2px; right:0; bottom:0; }
   #poster:not([data-export]) .legend-sign,#poster:not([data-export]) .legend .symbol { font-size:16px; }
@@ -237,7 +236,7 @@ html { scroll-padding-top:calc(var(--toolbar-height) + 10px); }
   #poster:not([data-export]) .legend { --legend-tile:24px; margin-bottom:0; min-height:44px; padding:8px 7px; gap:8px; }
   #poster:not([data-export]) .legend-item { gap:4px; }
   #poster:not([data-export]) .legend-item + .legend-item { padding-left:8px; }
-  #poster:not([data-export]) .legend-label,#poster:not([data-export]) .legend .how-item { font-size:10px; }
+  #poster:not([data-export]) .legend-label,#poster:not([data-export]) .legend .how-item,#poster:not([data-export]) .legend .how-item > span:last-child { font-size:10px; }
   #poster:not([data-export]) .legend-sign,#poster:not([data-export]) .legend .symbol { font-size:14px; }
   #poster:not([data-export]) .legend .how { gap:6px; }
   #poster:not([data-export]) .legend .how-item { gap:3px; }
@@ -250,7 +249,7 @@ html { scroll-padding-top:calc(var(--toolbar-height) + 10px); }
   #poster:not([data-export]) .legend { --legend-tile:21px; padding-inline:5px; gap:6px; }
   #poster:not([data-export]) .legend-item { gap:3px; }
   #poster:not([data-export]) .legend-item + .legend-item { padding-left:6px; }
-  #poster:not([data-export]) .legend-label,#poster:not([data-export]) .legend .how-item { font-size:9px; }
+  #poster:not([data-export]) .legend-label,#poster:not([data-export]) .legend .how-item,#poster:not([data-export]) .legend .how-item > span:last-child { font-size:9px; }
   #poster:not([data-export]) .legend .how { gap:4px; }
   #poster:not([data-export]) .legend .how-item { gap:2px; }
 }
