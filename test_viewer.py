@@ -143,32 +143,36 @@ with sync_playwright() as p:
                                         &&[...c.querySelectorAll('.cluster')].every(e=>oneLine(e.children));
                                 })
                                 :share===1&&close(a.right,rect.right))
-                            &&cards.every(c=>close(c.querySelector('.block-part').getBoundingClientRect().left,c.querySelector('.group-content').getBoundingClientRect().left));
+                            &&cards.every(c=>{
+                                const content=c.querySelector('.group-content'), s=getComputedStyle(content);
+                                return close(c.querySelector('.block-part').getBoundingClientRect().left,content.getBoundingClientRect().left+parseFloat(s.borderLeftWidth)+parseFloat(s.paddingLeft));
+                            });
                     })&&ids.every((id,i)=>i===0||id>ids[i-1])
                         &&(box.width>=window.GuideLayout.config.minPairWidth||rows.every(row=>row.children.length===1));
                 });
                 gaps.semanticFrames=[...document.querySelectorAll('.group')].every(card=>{
                     const outer=getComputedStyle(card), idx=card.querySelector('.group-index');
                     const compact=idx.getBoundingClientRect().width<30;
-                    const number=getComputedStyle(idx);
-                    const expected=card.closest('.test')?'rgb(164, 201, 216)':'rgb(239, 197, 121)';
-                    const reference=getComputedStyle(document.querySelector('.block-part > .cluster'));
+                    const number=getComputedStyle(idx), isTest=!!card.closest('.test');
+                    const expected=isTest?'rgb(164, 201, 216)':'rgb(239, 197, 121)';
+                    const outline=isTest?'rgb(119, 155, 171)':'rgb(180, 147, 92)';
+                    const content=card.querySelector('.group-content'), s=getComputedStyle(content);
+                    const rect=content.getBoundingClientRect();
+                    const parts=[...content.querySelectorAll(':scope > .block-part')];
+                    const lastRight=Math.max(...parts.map(e=>e.getBoundingClientRect().right));
                     const operatorColor='rgb(174, 184, 197)';
-                    const blocks=[...card.querySelectorAll('.block-part')];
-                    return border(outer,line)&&number.fontSize===(compact?'15px':'18px')
-                        &&Number(number.fontWeight)>=800&&number.color===expected
-                        &&[...card.querySelectorAll('.join,.slash')].every(e=>getComputedStyle(e).color===operatorColor)
-                        &&close(idx.getBoundingClientRect().width,compact?26:36)
-                        &&blocks.every(part=>{
-                            const children=[...part.children].filter(e=>e.matches('.cluster,.choices'));
-                            if(children.length!==1)return false;
-                            const block=children[0], s=getComputedStyle(block);
-                            const isChoice=block.matches('.choices');
-                            return border(s,line)&&s.borderRadius===outer.borderRadius
-                                &&s.backgroundColor===reference.backgroundColor
-                                &&s.padding===reference.padding
-                                &&(!isChoice||[...block.querySelectorAll('.option > .cluster')].every(e=>noBorder(getComputedStyle(e))));
-                        });
+                    return border(outer,line)&&border(s,outline)&&s.borderRadius===outer.borderRadius
+                        &&number.fontSize===(compact?'15px':'18px')&&Number(number.fontWeight)>=800
+                        &&number.color===expected&&close(idx.getBoundingClientRect().width,compact?26:36)
+                        &&[...card.querySelectorAll('.join,.slash')].every(e=>getComputedStyle(e).color===operatorColor&&content.contains(e))
+                        &&[...content.querySelectorAll('.block-part,.cluster,.choices,.option')].every(e=>noBorder(getComputedStyle(e)))
+                        &&parts.every(e=>e.getBoundingClientRect().right<=rect.right+1)
+                        &&(new Set(parts.map(e=>Math.round(e.getBoundingClientRect().top+e.getBoundingClientRect().height/2))).size>1
+                            ||[...content.querySelectorAll('.cluster,.choices')].some(e=>{
+                                const children=[...e.children].map(c=>c.getBoundingClientRect());
+                                return children.some(r=>Math.abs(r.top+r.height/2-children[0].top-children[0].height/2)>1.1);
+                            })
+                            ||close(rect.right,lastRight+parseFloat(s.paddingRight)+parseFloat(s.borderRightWidth)));
                 });
                 gaps.uniformTiles=new Set([...document.querySelectorAll('.group .unit')].map(e=>e.getBoundingClientRect().width.toFixed(2))).size===1;
                 gaps.notesLast=document.querySelector('.content').lastElementChild.matches('.guide-notes')
